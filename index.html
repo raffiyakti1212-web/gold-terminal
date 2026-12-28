@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!-- Gold Terminal. MIT licence, see LICENSE. No build step, no keys: open this file in a browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold terminal</title>
+<style>
+:root{color-scheme:dark;--amber:#ffa028;--dim:#a8823f;--line:#33291a;--blue:#0a3c8c;--red:#ff433d;--green:#2fd16b;--cyan:#4af6ff;--white:#f4f1ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--amber);font:13px/1.35 Consolas,Menlo,"DejaVu Sans Mono","Roboto Mono",monospace;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+a{color:var(--cyan)}
+#cmdrow{display:flex;gap:10px;align-items:center;background:#1a1409;padding:4px 8px}
+#cmdrow b{color:#000;background:var(--amber);padding:2px 8px;white-space:nowrap}
+#cmd{flex:1;background:#000;border:1px solid var(--dim);padding:4px 8px;color:var(--white);text-transform:uppercase}
+#go{background:#0b7a35;color:#fff;padding:5px 12px;font-weight:700}
+#clocks{color:var(--white);white-space:nowrap}#clocks i{font-style:normal;color:var(--dim)}
+#keys{display:flex;overflow-x:auto;background:#5a0f0c}
+#keys button{padding:5px 12px;color:#fff;white-space:nowrap;border-right:1px solid #000;cursor:pointer}
+#keys button[aria-pressed=true]{background:var(--amber);color:#000}
+#head{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line)}
+#px{font-size:30px;font-weight:700;color:var(--white);line-height:1.1}
+#head span b{color:var(--white);font-weight:400}
+.up{color:var(--green)!important}.dn{color:var(--red)!important}.w{color:var(--white)}.d{color:var(--dim)}
+.tag{padding:0 5px;color:#000;background:var(--green);font-weight:700}.tag.slow{background:var(--amber)}.tag.bad{background:var(--red);color:#fff}.tag.off{background:#666;color:#fff}
+#grid{flex:1;min-height:0;display:grid;gap:2px;background:#1c160c;grid-template-columns:repeat(24,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+section{background:#000;display:flex;flex-direction:column;overflow:hidden}
+section>h2{margin:0;font-size:13px;font-weight:700;background:var(--blue);color:#fff;padding:3px 8px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+section>h2 em{font-style:normal;color:var(--amber);flex:none}section>h2 button{flex:none}td{overflow-wrap:break-word}section>h2 small{font-size:12px;margin-left:auto;font-weight:400;color:#cfdcf5;overflow:hidden;text-overflow:ellipsis}
+section>h2 button{cursor:pointer;padding:0 4px;color:#fff}
+.body{flex:1;overflow:auto;min-height:0;padding:6px 8px;scrollbar-width:thin;scrollbar-color:#5b4522 #000}
+.body.tv{padding:0;overflow:hidden;position:relative;color-scheme:light}
+.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
+#GP{grid-column:1/11;grid-row:1}#MKT{grid-column:11/19;grid-row:1}#ECO{grid-column:19/25;grid-row:1}
+#TECH{grid-column:1/8;grid-row:2}#RISK{grid-column:8/14;grid-row:2}#FUND{grid-column:14/19;grid-row:2}#TOP{grid-column:19/25;grid-row:2}
+#SRC,#HELP{display:none}
+#grid.max{display:block}#grid.max section{display:none}#grid.max section.on{display:flex;height:100%}
+table{border-collapse:collapse;width:100%}td,th{padding:2px 5px;text-align:right;border-bottom:1px solid #1d1709;font-weight:400}
+th{color:var(--dim)}td:first-child,th:first-child{text-align:left}td{color:var(--white)}td:first-child{color:var(--amber)}
+h3{font-size:13px;margin:10px 0 3px;color:var(--cyan);font-weight:400}h3:first-child{margin-top:0}
+p{margin:6px 0;max-width:80ch}.note{color:var(--dim);font-size:12px}
+#next{padding:6px 8px;border-bottom:1px solid var(--line)}#next div{display:flex;justify-content:space-between;gap:8px}
+#next .first{font-size:16px;color:var(--white)}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px}
+label{color:var(--dim);font-size:12px}label input,label select{display:block;width:100%;height:27px;font-size:13px;background:#120d05;border:1px solid var(--dim);padding:3px 6px;color:var(--white)}
+select option{background:#120d05}
+.warn{background:#6d0f0b;color:#fff;padding:4px 8px;margin:6px 0}
+.bars{display:flex;align-items:flex-end;gap:2px;height:44px}.bars i{flex:1;background:var(--amber)}.bars i:last-child{background:var(--cyan)}
+#msg{color:var(--red);white-space:nowrap}#msg:empty{display:none}
+@media(max-width:1100px),(max-height:640px){
+ html,body{height:auto}#grid{display:block}section{margin-bottom:3px}.body{max-height:none}.body.tv{height:420px;flex:none}#GP .body.tv{height:62vh}
+ #grid.max section.on{height:auto}#grid.max section.on .body.tv{height:75vh}
+ #cmdrow{flex-wrap:wrap}#top{position:sticky;top:0;z-index:5;background:#000}#clocks{order:5;width:100%;overflow:hidden;font-size:12px}
+ #keys button{padding:11px 13px}#cmd,label input,label select{font-size:16px;height:40px}#go{height:40px}section>h2{padding:7px 8px}section>h2 button{padding:4px 12px}
+ #clocks{white-space:nowrap}form{grid-template-columns:repeat(2,minmax(0,1fr))}#head{gap:2px 14px}
+}
+@media(max-width:600px){#perp,#minis,section>h2 small{display:none}section>h2 button{margin-left:auto}#px{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="top">
+<div id="cmdrow"><b>XAU TERM</b><input id="cmd" aria-label="Command" placeholder="Type a code, e.g. GP 15 or RISK" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="go">GO</button><span id="msg" role="status"></span><span id="clocks"></span></div>
+<div id="keys"></div>
+<div id="head"><span id="px">--</span><span id="chg"></span><span id="spotinfo"></span><span id="perp"></span><span id="minis"></span></div>
+</div>
+<main id="grid">
+<section id="GP"><h2><em>GP</em> Gold chart <span id="gpsym"></span><small>via TradingView</small></h2><div class="body tv" id="gpw"></div></section>
+<section id="MKT"><h2><em>MKT</em> Related markets<small>via TradingView</small></h2><div class="body tv" id="mktw"></div></section>
+<section id="ECO"><h2><em>ECO</em> US events<small>your local time</small></h2><div id="next"></div><div class="body tv" id="ecow"></div></section>
+<section id="TECH"><h2><em>TECH</em> Trend and levels<small id="techsrc"></small></h2><div class="body" id="techb">Loading candles</div></section>
+<section id="RISK"><h2><em>RISK</em> Trade size check<small id="fxs"></small></h2><div class="body">
+<form id="rf" onsubmit="return false">
+<label>Side<select id="r-side"><option value="1">Buy</option><option value="-1">Sell</option></select></label>
+<label>Lots<input id="r-lots" inputmode="decimal" value="0.01"></label>
+<label>Entry, or live<input id="r-entry" inputmode="decimal" placeholder="live"></label>
+<label>Stop, $ away<input id="r-stop" inputmode="decimal" value="10"></label>
+<label>Target, $ away<input id="r-tp" inputmode="decimal" value="20"></label>
+<label>Max risk %<input id="r-max" inputmode="decimal" value="2"></label>
+<label>Balance IDR<input id="r-bal" inputmode="numeric" value="1000000"></label>
+<label>Leverage 1:<input id="r-lev" inputmode="numeric" value="500"></label>
+<label>Oz per lot<input id="r-oz" inputmode="numeric" value="100"></label>
+</form><div id="rout"></div></div></section>
+<section id="FUND"><h2><em>FUND</em> Fed, jobs, funds<small>official data</small></h2><div class="body"><div id="rates">Loading rates</div><div id="bls"></div><div id="cot"></div></div></section>
+<section id="TOP"><h2><em>TOP</em> Headlines<small>via TradingView</small></h2><div class="body tv" id="topw"></div></section>
+<section id="SRC"><h2><em>SRC</em> Is my data live?</h2><div class="body" id="srcb"></div></section>
+<section id="HELP"><h2><em>HELP</em> Commands</h2><div class="body">
+<table><tr><th>Type</th><th style="text-align:left">What you get</th></tr><tbody id="helpt"></tbody></table>
+<p>Press / to jump to the command line, Enter to run, Esc to go back to all panels.</p>
+<p class="note">Gold terminal is a free personal tool. It is not connected to or endorsed by Bloomberg, and it does not place trades. Prices are indicative: your broker's own quote decides your fills and stops.</p>
+<h3>Faster news and Fed odds (open in a new tab)</h3><p id="links"></p></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'--';
+const sg=(n,d=2)=>(n>0?'+':'')+nf(n,d),cl=n=>n>0?'up':n<0?'dn':'';
+const store={get(k,f){try{return JSON.parse(localStorage.getItem('xt-'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('xt-'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- data sources and their health ---------- */
+const SRC={
+ gold:{n:'gold-api.com',w:'Spot gold and silver',max:120},
+ xaus:{n:'xaus.com',w:'Second spot price, rupiah rate',max:150},
+ perp:{n:'Hyperliquid',w:'Gold perpetual, live ticks (not spot)',max:60},
+ candles:{n:'Hyperliquid candles',w:'Trend and levels',max:240},
+ kraken:{n:'Kraken',w:'Euro and dollar',max:120},
+ ny:{n:'New York Fed',w:'Fed funds, SOFR',max:null},
+ cot:{n:'CFTC',w:'Big trader positioning, weekly',max:null},
+ bls:{n:'BLS',w:'Jobs and inflation, monthly',max:null}};
+const ok=(k,ts,note='')=>Object.assign(SRC[k],{ts,note,err:null}),bad=(k,e)=>SRC[k].err=String(e.message||e);
+async function J(u,o={}){const r=await fetch(u,{...o,signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+const every=(f,s)=>{const run=()=>{if(!document.hidden)f()};f();setInterval(run,s*1000);wake.push(f)},wake=[];
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(Date.now()-hiddenAt>30000)wake.forEach(f=>f())});
+
+/* ---------- market clock: gold trades Sun 18:00 to Fri 17:00 New York, with a break 17:00-18:00 ---------- */
+const nyF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const nyP=t=>Object.fromEntries(nyF.formatToParts(t).map(p=>[p.type,p.value]));
+const shut=t=>{const p=nyP(t),h=+p.hour;return p.weekday=='Sat'||(p.weekday=='Fri'&&h>=17)||(p.weekday=='Sun'&&h<18)||h==17};
+const tday=t=>{const p=nyP(t),d=new Date(Date.UTC(+p.year,p.month-1,+p.day,+p.hour+6));return d.toISOString().slice(0,10)};
+const nyTime=(d,h,m)=>{const g=Date.parse(`${d}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00Z`);for(const o of[4,5]){const t=g+o*36e5;if(+nyP(t).hour==h)return t}};
+const clk=(z,t=Date.now())=>new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(t);
+
+/* ---------- spot ---------- */
+const S={};
+async function spotA(){try{const d=await J('https://api.gold-api.com/price/XAU');if(!(d.price>0))throw Error('no price');S.a=d.price;ok('gold',Date.parse(d.updatedAt))}catch(e){bad('gold',e)}head();
+ }
+async function silver(){try{const d=await J('https://api.gold-api.com/price/XAG');S.ag=d.price;S.agt=Date.parse(d.updatedAt)}catch{}head()}
+async function spotB(){try{const d=await J('https://xaus.com/api/v1/spot');if(!(d.spot_usd_oz>0))throw Error('no price');S.b=d.spot_usd_oz;const r=d.fx_rates?.IDR;if(r>0)S.idr=r;ok('xaus',Date.parse(d.price_as_of||d.updated_at))}catch(e){bad('xaus',e)}head();risk()}
+async function kraken(){try{const d=await J('https://api.kraken.com/0/public/Ticker?pair=EURUSD');const x=Object.values(d.result)[0];S.eur=(+x.a[0]+ +x.b[0])/2;ok('kraken',Date.now())}catch(e){bad('kraken',e)}head()}
+const age=k=>SRC[k].ts?(Date.now()-SRC[k].ts)/1000:Infinity;
+function best(){const c=[['gold','a'],['xaus','b']].filter(([k,v])=>S[v]).sort((x,y)=>age(x[0])-age(y[0]))[0];const g=SRC.gold.ts&&age('gold')<60?['gold','a']:c;return g&&{k:g[0],p:S[g[1]],age:age(g[0])}}
+let last;
+function head(){const b=best();if(b){$('px').textContent=nf(b.p);if(last&&b.p!=last){$('px').className=b.p>last?'up':'dn';clearTimeout(head.t);head.t=setTimeout(()=>$('px').className='',900)}last=b.p;
+  if(S.prev){const c=b.p-S.prev.c;$('chg').innerHTML=`<b class="${cl(c)}">${sg(c)} (${sg(c/S.prev.c*100)}%)</b> today`}}
+ const closed=shut(Date.now()),gap=S.a&&S.b?Math.abs(S.a-S.b):null;
+ $('spotinfo').innerHTML=(closed?'<b class="tag off">MARKET CLOSED</b>':!b?'<b class="tag bad">NO PRICE</b>':b.age>120?'<b class="tag bad">STALE</b>':'<b class="tag">SPOT LIVE</b>')+(b?` ${esc(SRC[b.k].n)}, ${fage(b.age)} old`:'')+(gap==null||age('gold')>120||age('xaus')>120?'':gap>5?` <b class="dn">sources differ by $${nf(gap)}</b>`:', 2 sources within $5');
+ $('perp').innerHTML=S.perp&&age('perp')<60?`Perp <b>${nf(S.perp,1)}</b>`:'';
+ $('minis').innerHTML=[S.ag&&`Silver <b>${nf(S.ag)}</b>`,S.ag&&b&&`Gold/silver <b>${nf(b.p/S.ag,1)}</b>`,S.eur&&`EURUSD <b>${nf(S.eur,4)}</b>`,S.idr&&`USDIDR <b>${nf(S.idr,0)}</b>`].filter(Boolean).join(' &nbsp;')}
+const fage=s=>!Number.isFinite(s)?'never':s<0?'0s':s<90?Math.round(s)+'s':s<5400?Math.round(s/60)+'m':s<172800?Math.round(s/3600)+'h':Math.round(s/86400)+'d';
+
+/* ---------- perpetual ticks ---------- */
+let ws,wd=1000,seen=0;
+function sock(){try{ws=new WebSocket('wss://api.hyperliquid.xyz/ws')}catch(e){return bad('perp',e)}
+ ws.onopen=()=>{wd=1000;seen=Date.now();ws.send(JSON.stringify({method:'subscribe',subscription:{type:'bbo',coin:'xyz:GOLD'}}))};
+ ws.onmessage=m=>{seen=Date.now();try{const d=JSON.parse(m.data);if(d.channel=='bbo'){const[b,a]=d.data.bbo;if(a&&b){S.perp=(+a.px+ +b.px)/2;ok('perp',d.data.time)}}}catch{}};
+ ws.onclose=()=>{if(!SRC.perp.ts||age('perp')>30)bad('perp','connection closed');setTimeout(sock,wd);wd=Math.min(wd*2,60000)}}
+setInterval(()=>{if(ws?.readyState==1){if(Date.now()-seen>70000)ws.close();else ws.send('{"method":"ping"}')}},25000);
+
+/* ---------- candles, indicators ---------- */
+const TF=[['5M','5m',300],['15M','15m',900],['1H','1h',3600],['4H','4h',14400]];
+const HC={}; /* after the first load only the newest bars are requested */
+async function hl(i,sec,n){const old=HC[i],from=old?old.at(-2).t:Date.now()-n*sec*1000;let r=await J('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'candleSnapshot',req:{coin:'xyz:GOLD',interval:i,startTime:from}})});
+ if(!Array.isArray(r)||r.length<(old?1:60))throw Error('no candles');r=r.map(x=>({t:x.t,h:+x.h,l:+x.l,c:+x.c}));return HC[i]=old?old.filter(x=>x.t<r[0].t).concat(r):r}
+async function xc(i,range){const d=await J(`https://xaus.com/api/v1/chart?symbol=xau&range=${range}&interval=${i}`);return d.points.filter(p=>p.c>0).map(p=>({t:p.t*1000,h:p.h,l:p.l,c:p.c}))}
+const group=(a,key)=>{const m=new Map;for(const x of a){const k=key(x.t),g=m.get(k);if(g){g.h=Math.max(g.h,x.h);g.l=Math.min(g.l,x.l);g.c=x.c}else m.set(k,{...x,k})}return[...m.values()]};
+const ema=(c,n)=>{if(c.length<n)return NaN;let e=c.slice(0,n).reduce((a,b)=>a+b)/n;for(const x of c.slice(n))e+=(x-e)*2/(n+1);return e};
+function rsi(c,n=14){if(c.length<=n)return NaN;let u=0,d=0;for(let i=1;i<c.length;i++){const x=c[i]-c[i-1],g=Math.max(x,0),l=Math.max(-x,0);if(i<=n){u+=g/n;d+=l/n}else{u=(u*(n-1)+g)/n;d=(d*(n-1)+l)/n}}return d?100-100/(1+u/d):100}
+function atr(b,n=14){if(b.length<=n)return NaN;let a=0;for(let i=1;i<b.length;i++){const p=b[i-1].c,r=Math.max(b[i].h,p)-Math.min(b[i].l,p);a=i<=n?a+r/n:(a*(n-1)+r)/n}return a}
+/* spot daily closes: gives the change on the day and tells us which weekdays had no session (holidays) */
+let days=null;
+async function hist(){try{const p=(await J('https://xaus.com/api/v1/history?days=370')).points,td=tday(Date.now());days={set:new Set(p.map(x=>x.d)),from:p[0].d,to:p.at(-1).d};S.prev=p.filter(x=>x.d<td).at(-1);head()}catch{}}
+const holiday=t=>{const d=tday(t);return days&&d>=days.from&&d<days.to&&!days.set.has(d)};
+async function tech(){if(!days)await hist();let sets,src;const now=Date.now(),open=a=>a.filter(x=>!shut(x.t)&&!holiday(x.t));
+ try{const r=await Promise.all([...TF.slice(0,3).map(([,i,s])=>hl(i,s,i=='1h'?4900:900)),hl('4h',14400,900)]);
+  sets=TF.map(([n,,s],i)=>[n,(s==14400?r[i].filter(x=>!(shut(x.t)&&shut(x.t+s*1000-1))&&!holiday(x.t)):open(r[i])).filter(x=>x.t+s*1000<=now)]);
+  sets.push(['1D',group(open(r[2]),tday)]);src='gold perpetual, tracks spot';tech.good=now;ok('candles',now)}
+ catch(e){if(tech.good&&now-tech.good<3e5)return;try{const[a,b,c]=await Promise.all([xc('5m','5d'),xc('15m','5d'),xc('1h','3mo')]);const done=(x,s)=>x.filter(y=>y.t+s*1000<=now);
+  sets=[['5M',done(a,300)],['15M',done(b,900)],['1H',done(c,3600)],['4H',done(group(c,t=>Math.floor(t/144e5)).map(x=>({...x,t:x.k*144e5})),14400)],['1D',group(c,tday)]];src='BACKUP: COMEX futures, about 10 min late';SRC.candles.ts=now-600000;SRC.candles.err='Hyperliquid unreachable, using COMEX futures from xaus.com'}
+  catch(e2){bad('candles',e2);$('techsrc').textContent='';if(!tech.done)$('techb').textContent='Candles unavailable right now. The chart panel still works.';else $('techsrc').textContent='NOT UPDATING';return}}
+ tech.done=1;$('techsrc').textContent=src;const td=tday(now),D=sets[4][1].filter(x=>x.k<td),today=sets[4][1].find(x=>x.k==td);sets[4][1]=D;const y={...D.at(-1)};if(S.prev?.d==y.k)y.c=S.prev.c;S.prev??=y;
+ const rows=sets.map(([n,b])=>{const c=b.map(x=>x.c),p=c.at(-1),a=ema(c,20),z=ema(c,50),r=rsi(c),tr=!Number.isFinite(z)?'n/a':p>a&&a>z?'UP':p<a&&a<z?'DOWN':'MIXED';
+  return`<tr><td>${n}<td class="${tr=='UP'?'up':tr=='DOWN'?'dn':''}">${tr}<td>${sg(p-a,1)}<td>${sg(p-z,1)}<td class="${r>=70||r<=30?'w':''}">${nf(r,0)}${r>=70?' high':r<=30?' low':''}<td>${nf(atr(b),1)}`});
+ const P=(y.h+y.l+y.c)/3,L=[['Pivot R1',2*P-y.l],['Prev day high',y.h],['Pivot',P],['Prev day close',y.c],['Prev day low',y.l],['Pivot S1',2*P-y.h]];if(today)L.push(['Today high',today.h],['Today low',today.l]);
+ L.sort((a,b)=>b[1]-a[1]);const px=best()?.p??S.perp;
+ $('techb').innerHTML=`<table><tr><th>Bars<th>Trend<th>vs EMA20<th>vs EMA50<th>RSI<th>ATR $</tr>${rows.join('')}</table>
+<p class="note">UP means the last closed bar is above EMA20 and EMA20 is above EMA50. DOWN is the reverse. It describes the past, it is not a buy or sell signal.</p>
+<h3>Levels, highest first</h3><table>${L.map(([n,v])=>`<tr><td>${n}<td>${nf(v,1)}<td class="${cl(v-px)}">${sg(v-px,1)}</tr>`).join('')}</table>
+<p class="note">Last column is the distance from spot now. Levels can differ from your broker by a few dollars.</p>`;head()}
+
+/* ---------- official data ---------- */
+async function ny(){try{const d=(await J('https://markets.newyorkfed.org/api/rates/all/latest.json')).refRates,f=d.find(x=>x.type=='EFFR'),s=d.find(x=>x.type=='SOFR');
+ $('rates').innerHTML=`<h3>Fed rate, ${esc(f.effectiveDate)}</h3><table><tr><td>Target range<td>${nf(f.targetRateFrom)} to ${nf(f.targetRateTo)}%</tr><tr><td>Effective fed funds<td>${nf(f.percentRate)}%</tr><tr><td>SOFR<td>${nf(s.percentRate)}%</tr></table>`;ok('ny',Date.now(),'data dated '+f.effectiveDate)}catch(e){bad('ny',e);if(!SRC.ny.ts)$('rates').textContent='Fed rates unavailable right now.'}}
+async function cot(){try{const r=await J('https://publicreporting.cftc.gov/resource/6dca-aqww.json?cftc_contract_market_code=088691&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=26');
+ const n=r.map(x=>x.noncomm_positions_long_all-x.noncomm_positions_short_all),d=n[0]-n[1],mx=Math.max(...n.map(Math.abs));
+ $('cot').innerHTML=`<h3>Big speculators, COMEX gold, ${esc(r[0].report_date_as_yyyy_mm_dd.slice(0,10))}</h3><table><tr><td>Long<td>${nf(+r[0].noncomm_positions_long_all,0)}</tr><tr><td>Short<td>${nf(+r[0].noncomm_positions_short_all,0)}</tr><tr><td>Net<td>${sg(n[0],0)}</tr><tr><td>Change from last report<td class="${cl(d)}">${sg(d,0)}</tr></table><p class="note">Net contracts, last ${n.length} reports, newest at right</p><div class="bars">${n.slice().reverse().map(v=>`<i title="${nf(v,0)}" style="height:${Math.max(2,Math.abs(v)/mx*100)}%${v<0?';background:var(--red)':''}"></i>`).join('')}</div>`;ok('cot',Date.now(),'data dated '+r[0].report_date_as_yyyy_mm_dd.slice(0,10))}catch(e){bad('cot',e);if(!SRC.cot.ts)$('cot').textContent='Positioning unavailable right now.'}}
+async function bls(){let c=store.get('bls',null);const draw=()=>{if(!c)return;$('bls').innerHTML=`<h3>Jobs and inflation</h3><table>${c.rows.map(r=>`<tr><td>${esc(r[0])}<td>${esc(r[1])}<td class="d" style="white-space:nowrap">${esc(r[2])}</tr>`).join('')}</table>`;ok('bls',c.at,'checked '+new Date(c.at).toLocaleString('en-GB'))};draw();
+ if(c&&Date.now()-c.at<6*36e5)return;
+ try{const get=async id=>{const d=await J('https://api.bls.gov/publicAPI/v1/timeseries/data/'+id);if(d.status!='REQUEST_SUCCEEDED')throw Error('daily request limit reached, retrying later');return d.Results.series[0].data.filter(x=>x.period!='M13'&&Number.isFinite(+x.value))};
+  const[p,u,i,k]=await Promise.all(['CES0000000001','LNS14000000','CUUR0000SA0','CUUR0000SA0L1E'].map(get));const w=x=>x.periodName.slice(0,3)+' '+x.year,yoy=a=>{const b=a.find(x=>x.period==a[0].period&&x.year==a[0].year-1);return b?nf((a[0].value/b.value-1)*100,1)+'%':'--'};
+  const adj=p[1]&&(+p[0].period.slice(1)-+p[1].period.slice(1)+12)%12==1;
+  c={at:Date.now(),rows:[['Payrolls change',adj?sg(p[0].value-p[1].value,0)+'k':'--',w(p[0])],['Unemployment',u[0].value+'%',w(u[0])],['CPI, yearly',yoy(i),w(i[0])],['Core CPI, yearly',yoy(k),w(k[0])]]};store.set('bls',c);draw()}
+ catch(e){bad('bls',e);if(!c)$('bls').innerHTML='<h3>Jobs and inflation</h3><p class="note">BLS is not answering (it allows few requests a day per connection). It retries every hour.</p>'}}
+
+/* ---------- event countdown. 2027 dates: White House FY2027 PFEI schedule and Federal Reserve calendar ---------- */
+const EV=[['Fed minutes',14,0,['2026-12-30']],
+ ['Payrolls (NFP)',8,30,'01-08 02-05 03-05 04-02 05-07 06-04 07-02 08-06 09-03 10-08 11-05 12-03'],
+ ['CPI inflation',8,30,'01-13 02-11 03-10 04-13 05-12 06-10 07-14 08-11 09-14 10-14 11-10 12-10'],
+ ['PPI inflation',8,30,'01-14 02-12 03-12 04-14 05-13 06-11 07-15 08-10 09-10 10-15 11-12 12-15'],
+ ['PCE inflation',8,30,'01-28 02-25 03-31 04-29 05-27 06-25 07-29 08-25 09-30 10-28 11-24 12-22'],
+ ['Fed rate decision',14,0,'01-27 03-17 04-28 06-09 07-28 09-15 11-17']]
+ .flatMap(([n,h,m,d])=>(Array.isArray(d)?d:d.split(' ').map(x=>'2027-'+x)).map(x=>({n,t:nyTime(x,h,m)}))).sort((a,b)=>a.t-b.t);
+function next(){const now=Date.now(),e=EV.filter(x=>x.t>now-9e5).slice(0,4);if(!e.length){$('next').textContent='Event dates end in December 2027. Update the EV list in the file.';return}
+ $('next').innerHTML=e.map((x,i)=>{const s=Math.floor((x.t-now)/1000),d=Math.floor(s/86400),c=s<0?'OUT NOW':(d?d+'d ':'')+[s/3600%24,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
+  return`<div class="${i?'':'first'}"><span>${x.n}</span><span class="${s<3600?'dn':'w'}">${i?new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(x.t):c}</span></div>${i?'':`<div class="d"><span>${new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(x.t)}</span></div>`}`}).join('')}
+
+/* ---------- risk ---------- */
+const RI=['side','lots','entry','stop','tp','max','bal','lev','oz'],num=i=>parseFloat($('r-'+i).value.replace(/[, ]/g,''));
+{const s=store.get('risk',{});for(const i of RI)if(s[i]!=null&&i!='entry')$('r-'+i).value=s[i]}
+$('rf').addEventListener('input',()=>{store.set('risk',Object.fromEntries(RI.map(i=>[i,$('r-'+i).value])));risk()});
+function risk(){const r=S.idr,b=best();$('fxs').textContent=r?'1 USD = '+nf(r,0)+' IDR':'';const e=num('entry')||b?.p,[side,lots,st,tp,mx,bal,lev,oz]=['side','lots','stop','tp','max','bal','lev','oz'].map(num);
+ if(!r||!e){$('rout').textContent='Waiting for the live price and rupiah rate.';return}
+ if(![lots,st,bal,lev,oz].every(x=>x>0)){$('rout').textContent='Fill in lots, stop, balance, leverage and ounces with numbers above zero.';return}
+ const per=lots*oz*r,loss=per*st,win=tp>0?per*tp:NaN,pc=loss/bal*100,mg=e*oz*lots/lev*r,wipe=bal/per,fit=mx>0?Math.floor(bal*mx/100/(st*oz*r)*100+1e-9)/100:NaN;
+ const id=n=>nf(n,0)+' IDR',w=[];if(mg>bal)w.push('Not enough balance: this needs '+id(mg)+' of margin.');if(loss>=bal)w.push('The stop is further than your balance can survive. The broker would close you first.');else if(mx>0&&pc>mx)w.push(`This risks ${nf(pc,1)}% of your balance, above your ${nf(mx,1)}% limit.`);
+ $('rout').innerHTML=w.map(x=>`<div class="warn">${x}</div>`).join('')+`<table><tr><td>Stop at ${nf(e-side*st)}<td class="dn">-${id(loss)}<td class="${pc>mx?'dn':''}">${nf(pc,1)}%</tr>${tp>0?`<tr><td>Target at ${nf(e+side*tp)}<td class="up">+${id(win)}<td>${nf(tp/st,1)}x</tr>`:''}<tr><td>Each $1 move<td>${id(per)}<td></tr><tr><td>Margin needed<td>${id(mg)}<td></tr><tr><td>Whole balance gone after<td class="${wipe<20?'dn':''}">$${nf(wipe)} against you<td></tr><tr><td>Largest size within limit<td>${fit>=.01?nf(fit)+' lots':'none, below 0.01'}<td></tr></table><p class="note">Before spread, slippage and swap. Brokers close positions before the balance reaches zero, and stops can slip on news.</p>`}
+
+/* ---------- TradingView panels ---------- */
+function tv(host,name,cfg){const c=document.createElement('div');c.className='tradingview-widget-container';c.innerHTML='<div class="tradingview-widget-container__widget"></div>';const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.async=true;s.textContent=JSON.stringify({colorTheme:'dark',isTransparent:true,locale:'en',width:'100%',height:'100%',...cfg});s.onerror=()=>{c.textContent='TradingView did not load. Check your connection, then reload.'};c.append(s);$(host).replaceChildren(c)}
+const zone=Intl.DateTimeFormat().resolvedOptions().timeZone,SY={XAU:['OANDA:XAUUSD','XAUUSD'],XAG:['OANDA:XAGUSD','Silver'],DXY:['CAPITALCOM:DXY','Dollar index'],EUR:['OANDA:EURUSD','EURUSD'],JPY:['OANDA:USDJPY','USDJPY'],SPX:['OANDA:SPX500USD','S&P 500'],OIL:['OANDA:WTICOUSD','Oil']};
+const IV={1:'1',5:'5',15:'15',30:'30',60:'60','1H':'60',240:'240','4H':'240',D:'D','1D':'D',W:'W'};let gs=store.get('gp',{s:'XAU',i:'5'});if(!SY[gs.s])gs={s:'XAU',i:'5'};
+function gp(){store.set('gp',gs);$('gpsym').textContent=SY[gs.s][1]+' '+gs.i+(/\d/.test(gs.i)?' min':'');tv('gpw','advanced-chart',{autosize:true,width:undefined,height:undefined,symbol:SY[gs.s][0],interval:gs.i,timezone:zone,theme:'dark',style:'1',backgroundColor:'#000000',gridColor:'rgba(255,160,40,.08)',allow_symbol_change:true,hide_side_toolbar:innerWidth<1100,withdateranges:true})}
+
+/* ---------- commands ---------- */
+const HELP=[['ALL','All panels'],['GP','Chart. Add a time: GP 1, GP 5, GP 15, GP 1H, GP 4H, GP D. Add a market: GP DXY, GP XAG, GP EUR, GP JPY, GP SPX, GP OIL, GP XAU'],['MKT','Dollar, US yields, silver, stocks, oil, rupiah'],['ECO','Countdown and US calendar with forecasts'],['TOP','Headlines'],['TECH','Trend, RSI, ATR and price levels'],['RISK','Loss in rupiah, margin and wipeout distance'],['FUND','Fed rate, jobs, inflation, big trader positions'],['SRC','Health of every data source'],['HELP','This list']];
+function show(c){const all=c=='ALL';$('grid').classList.toggle('max',!all);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==c));document.querySelectorAll('#keys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));if(c=='SRC')src();scrollTo(0,0)}
+function run(v){const a=v.trim().toUpperCase().split(/\s+/),c=a[0];$('msg').textContent='';if(!c)return;if(!HELP.some(h=>h[0]==c)){$('msg').textContent=`Unknown: ${c}. Type HELP`;return}
+ if(c=='GP'&&a.length>1){const bad=a.slice(1).filter(x=>!SY[x]&&!IV[x]);if(bad.length){$('msg').textContent='Unknown: '+bad.join(' ');return}for(const x of a.slice(1))if(IV[x])gs.i=IV[x];else gs.s=x;gp()}show(c);$('cmd').value=''}
+$('keys').innerHTML=HELP.map(h=>`<button data-c="${h[0]}">${h[0]}</button>`).join('');$('keys').onclick=e=>e.target.dataset.c&&run(e.target.dataset.c);
+$('helpt').innerHTML=HELP.map(h=>`<tr><td>${h[0]}<td style="text-align:left">${h[1]}</tr>`).join('');
+$('links').innerHTML=[['Kitco gold news','https://www.kitco.com/news'],['investingLive','https://investinglive.com'],['Forex Factory calendar','https://www.forexfactory.com/calendar'],['CME FedWatch','https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html'],['Kalshi Fed odds','https://kalshi.com/markets/kxfeddecision']].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' &nbsp; ');
+document.querySelectorAll('section>h2').forEach(h=>{const b=document.createElement('button');b.textContent='[+]';b.title='Open or close full size';b.setAttribute('aria-label','Open or close '+h.parentNode.id+' full size');b.onclick=()=>show(h.parentNode.classList.contains('on')?'ALL':h.parentNode.id);h.append(b)});
+$('go').onclick=()=>run($('cmd').value);$('cmd').onkeydown=e=>e.key=='Enter'&&run(e.target.value);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('msg').textContent='';show('ALL');document.activeElement.blur()}else if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('cmd').focus()}});
+function src(){const closed=shut(Date.now());$('srcb').innerHTML=`<table><tr><th>Source<th>Used for<th>State<th>Data age</tr>${Object.values(SRC).map(s=>{const a=s.ts?(Date.now()-s.ts)/1000:Infinity,[t,c]=!s.ts?s.err?['DOWN','bad']:['WAITING','off']:s==SRC.candles&&s.err?['BACKUP','slow']:s.max?a>s.max?closed?['CLOSED','off']:['STALE','bad']:s.err?['BACKUP','slow']:['LIVE','']:s.err?['OLD COPY','slow']:['OK',''];
+ return`<tr><td>${esc(s.n)}<td>${esc(s.w)}<td><b class="tag ${c}">${t}</b><td>${s.max?fage(a):esc(s.note||'')}</tr>${s.err?`<tr><td colspan="4" class="d">${esc(s.err)}</tr>`:''}`}).join('')}</table><p class="note">The chart, markets, calendar and headlines come from TradingView and show their own status inside the panel. A small D next to a price means delayed. Fed, CFTC and BLS numbers are official but daily, weekly and monthly.</p>`}
+
+/* ---------- start ---------- */
+show('ALL');gp();
+tv('mktw','market-quotes',{showSymbolLogo:false,symbolsGroups:[{name:'Metals and dollar',symbols:[['OANDA:XAUUSD','Gold'],['OANDA:XAGUSD','Silver'],['CAPITALCOM:DXY','Dollar index'],['OANDA:EURUSD','EURUSD'],['OANDA:USDJPY','USDJPY'],['FX_IDC:USDIDR','USDIDR']].map(([name,displayName])=>({name,displayName}))},{name:'US yields, % (previous days)',symbols:[['FRED:DGS2','2 year'],['FRED:DGS10','10 year'],['FRED:DFII10','10 year real']].map(([name,displayName])=>({name,displayName}))},{name:'Live bonds and risk',symbols:[['OANDA:USB10YUSD','10y bond price'],['OANDA:SPX500USD','S&P 500'],['OANDA:NAS100USD','Nasdaq 100'],['OANDA:WTICOUSD','Oil (WTI)'],['AMEX:GLD','GLD gold fund']].map(([name,displayName])=>({name,displayName}))}]});
+tv('ecow','events',{importanceFilter:'0,1',countryFilter:'us'});tv('topw','timeline',{feedMode:'all_symbols',displayMode:'compact'});
+sock();every(spotA,10);every(spotB,30);every(silver,60);every(kraken,30);every(tech,60);every(ny,3600);every(hist,1800);every(cot,21600);every(bls,3600);
+setInterval(()=>{head();next();risk();$('clocks').innerHTML=[['JKT','Asia/Jakarta'],['LDN','Europe/London'],['NY','America/New_York']].map(([n,z])=>`<i>${n}</i> ${clk(z)}`).join('  ');if($('SRC').classList.contains('on'))src()},1000);next();
+}
+</script>
+</body>
+</html>
