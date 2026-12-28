@@ -70,6 +70,24 @@ async function bls() {
   }
   return r;
 }
+// Gold's move after each playbook event, measured once from one-minute candles and then kept for good.
+async function moves() {
+  const kept = {...(old.moves?.v ?? {})}, H = 36e5;
+  const {events} = JSON.parse(readFileSync(new URL('../playbooks.json', import.meta.url), 'utf8'));
+  for (const e of [...events, ...(process.env.TEST_EVENT ? [{book: 'TEST', t: +process.env.TEST_EVENT}] : [])]) {
+    const id = e.book + '-' + e.t, end = e.t + 4 * H;
+    if (kept[id]?.done || now < e.t + 6e4 || now > e.t + 72 * H) continue;
+    const r = await fetch('https://api.hyperliquid.xyz/info', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({type: 'candleSnapshot', req: {coin: 'xyz:GOLD', interval: '1m', startTime: e.t - 30 * 6e4, endTime: end}})});
+    if (!r.ok) throw Error('HTTP ' + r.status);
+    const c = (await r.json()).filter(x => x.t + 6e4 <= +now), before = c.filter(x => x.t < e.t).at(-1), first = c.find(x => x.t == e.t);
+    if (!before || !first) continue;
+    const p0 = +before.c, m = {book: e.book, t: e.t, p0, range1: +(first.h - first.l).toFixed(1), done: +now > end};
+    for (const n of [1, 5, 30, 60, 240]) if (+now >= e.t + n * 6e4) m['m' + n] = +(c.filter(x => x.t < e.t + n * 6e4).at(-1).c - p0).toFixed(1);
+    kept[id] = m;
+  }
+  return kept;
+}
 async function run(name, f, everyMin = 0) {
   const o = old[name];
   if (o?.v && !o.err && now - o.at < everyMin * 6e4) { out[name] = o; return; }
@@ -78,6 +96,8 @@ async function run(name, f, everyMin = 0) {
   console.log(name, out[name].err ? 'FAILED: ' + out[name].err : 'ok');
 }
 await Promise.all([run('treasury', treasury, 55), run('wire', wire), run('fed', fed), run('bls', bls, 175),
-  (async () => { await run('fedOdds', () => kalshi('KXFEDDECISION')); await wait(3000); await run('nfpOdds', () => kalshi('KXPAYROLLS')); })()]);
+  (async () => { await run('fedOdds', () => kalshi('KXFEDDECISION')); await wait(3000); await run('nfpOdds', () => kalshi('KXPAYROLLS'));
+    for (const [k, s] of [['cpiOdds', 'KXCPI'], ['coreOdds', 'KXCPICORE'], ['cpiYoyOdds', 'KXCPIYOY']]) { await wait(4000); await run(k, () => kalshi(s)); } })(),
+  run('moves', moves)]);
 out.at = +now;
 writeFileSync(newPath, JSON.stringify(out));

@@ -1,0 +1,1371 @@
+{
+ "updated": "2026-12-28",
+ "events": [
+  {
+   "book": "MINUTES",
+   "t": 1798657200000
+  },
+  {
+   "book": "NFP",
+   "t": 1799415000000
+  },
+  {
+   "book": "CPI",
+   "t": 1799847000000
+  },
+  {
+   "book": "FED",
+   "t": 1801076400000
+  },
+  {
+   "book": "NFP",
+   "t": 1801834200000
+  },
+  {
+   "book": "CPI",
+   "t": 1802352600000
+  },
+  {
+   "book": "NFP",
+   "t": 1804253400000
+  },
+  {
+   "book": "CPI",
+   "t": 1804685400000
+  },
+  {
+   "book": "FED",
+   "t": 1805306400000
+  },
+  {
+   "book": "NFP",
+   "t": 1806669000000
+  },
+  {
+   "book": "CPI",
+   "t": 1807619400000
+  },
+  {
+   "book": "FED",
+   "t": 1808935200000
+  },
+  {
+   "book": "NFP",
+   "t": 1809693000000
+  },
+  {
+   "book": "CPI",
+   "t": 1810125000000
+  },
+  {
+   "book": "NFP",
+   "t": 1812112200000
+  },
+  {
+   "book": "FED",
+   "t": 1812564000000
+  },
+  {
+   "book": "CPI",
+   "t": 1812630600000
+  },
+  {
+   "book": "NFP",
+   "t": 1814531400000
+  },
+  {
+   "book": "CPI",
+   "t": 1815568200000
+  },
+  {
+   "book": "FED",
+   "t": 1816797600000
+  },
+  {
+   "book": "NFP",
+   "t": 1817555400000
+  },
+  {
+   "book": "CPI",
+   "t": 1817987400000
+  },
+  {
+   "book": "NFP",
+   "t": 1819974600000
+  },
+  {
+   "book": "CPI",
+   "t": 1820925000000
+  },
+  {
+   "book": "FED",
+   "t": 1821031200000
+  },
+  {
+   "book": "NFP",
+   "t": 1822998600000
+  },
+  {
+   "book": "CPI",
+   "t": 1823517000000
+  },
+  {
+   "book": "NFP",
+   "t": 1825417800000
+  },
+  {
+   "book": "CPI",
+   "t": 1825853400000
+  },
+  {
+   "book": "FED",
+   "t": 1826478000000
+  },
+  {
+   "book": "NFP",
+   "t": 1827840600000
+  },
+  {
+   "book": "CPI",
+   "t": 1828445400000
+  }
+ ],
+ "books": [
+  {
+   "id": "NFP",
+   "name": "Payrolls (NFP)",
+   "asof": "2026-12-28",
+   "sum": "Gold reacts to the gap between the result and the forecast, not to the number itself.",
+   "risk": [
+    [
+     "average payrolls day",
+     113
+    ],
+    [
+     "release hour on 4 Dec",
+     83
+    ]
+   ],
+   "live": "nfp",
+   "blocks": [
+    {
+     "k": "stats",
+     "rows": [
+      [
+       "83k",
+       "average gap between result and forecast in 2026"
+      ],
+      [
+       "10 of 11",
+       "moved the textbook way after 5 minutes"
+      ],
+      [
+       "8 of 11",
+       "still closed the day the textbook way"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "How to read it",
+     "head": [
+      "Number",
+      "Lifts gold",
+      "Hurts gold"
+     ],
+     "rows": [
+      [
+       "Payrolls",
+       "Below forecast",
+       "Above forecast"
+      ],
+      [
+       "Unemployment",
+       "Above forecast",
+       "Below forecast"
+      ],
+      [
+       "Hourly wages",
+       "Below forecast",
+       "Above forecast"
+      ],
+      [
+       "Revisions",
+       "Revised down",
+       "Revised up"
+      ]
+     ],
+     "note": "If they disagree, expect a messy move.",
+     "tint": []
+    },
+    {
+     "k": "plan",
+     "title": "Plan for the next release",
+     "steps": [
+      [
+       -30,
+       "Read the final forecast, the gold price and your levels."
+      ],
+      [
+       -15,
+       "Go flat: close gold positions and delete pending orders."
+      ],
+      [
+       0,
+       "Hands off. Read the numbers against the forecast."
+      ],
+      [
+       90,
+       "US consumer sentiment comes out some months at this time and can start another jump."
+      ],
+      [
+       105,
+       "Earliest time to consider a trade, only if the spread is normal and gold agrees with the numbers. One small position with a stop set on entry."
+      ]
+     ],
+     "note": "One attempt only. No trade at all is also a good result. The waiting times are suggestions, not tested rules."
+    },
+    {
+     "k": "levels",
+     "title": "Gold levels to watch, set 24 Dec",
+     "rows": [
+      [
+       3855,
+       "9 Dec high"
+      ],
+      [
+       3748,
+       "Mid-December highs"
+      ],
+      [
+       3688,
+       "21 Dec high. A daily close above is the bullish trigger"
+      ],
+      [
+       3568,
+       "December lows. A daily close below is the bearish trigger"
+      ],
+      [
+       3503,
+       "20 Nov low"
+      ],
+      [
+       3427,
+       "2026 low, 25 Nov"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "All 12 reports of 2026",
+     "head": [
+      "Date",
+      "Actual / forecast",
+      "Unemp. / forecast",
+      "5 min",
+      "1 hour",
+      "Day",
+      "Range",
+      "Textbook?"
+     ],
+     "rows": [
+      [
+       "9 Jan",
+       "50k / 60k",
+       "4.4/4.5",
+       "+$16",
+       "+$19",
+       "+1.1%",
+       "$64",
+       "Yes"
+      ],
+      [
+       "11 Feb",
+       "130k / 70k",
+       "4.3/4.4",
+       "-$35",
+       "-$14",
+       "+1.0%",
+       "$95",
+       "No"
+      ],
+      [
+       "6 Mar",
+       "-92k / 59k",
+       "4.4/4.3",
+       "+$40",
+       "+$20",
+       "+1.9%",
+       "$119",
+       "Yes"
+      ],
+      [
+       "3 Apr",
+       "178k / 60k",
+       "4.3/4.4",
+       "--",
+       "--",
+       "--",
+       "$12",
+       "Holiday"
+      ],
+      [
+       "8 May",
+       "115k / 62k",
+       "4.3/4.3",
+       "+$13",
+       "+$17",
+       "+0.6%",
+       "$76",
+       "No"
+      ],
+      [
+       "5 Jun",
+       "172k / 85k",
+       "4.3/4.3",
+       "-$12",
+       "-$60",
+       "-3.3%",
+       "$169",
+       "Yes"
+      ],
+      [
+       "2 Jul",
+       "57k / 110k",
+       "4.2/4.3",
+       "+$62",
+       "+$48",
+       "+2.3%",
+       "$114",
+       "Yes"
+      ],
+      [
+       "7 Aug",
+       "-23k / 80k",
+       "4.1/4.2",
+       "+$48",
+       "+$45",
+       "+2.4%",
+       "$142",
+       "Yes"
+      ],
+      [
+       "4 Sep",
+       "162k / 56k",
+       "4.1/4.1",
+       "-$79",
+       "-$62",
+       "-1.0%",
+       "$127",
+       "Yes"
+      ],
+      [
+       "2 Oct",
+       "29k / 90k",
+       "4.2/4.1",
+       "+$36",
+       "+$8",
+       "-0.9%",
+       "$100",
+       "No"
+      ],
+      [
+       "6 Nov",
+       "165k / 65k",
+       "4.1/4.2",
+       "-$10",
+       "-$27",
+       "-0.5%",
+       "$78",
+       "Yes"
+      ],
+      [
+       "4 Dec",
+       "-6k / 90k",
+       "4.0/4.1",
+       "+$66",
+       "+$77",
+       "+1.6%",
+       "$164",
+       "Yes"
+      ]
+     ],
+     "note": "3 April was Good Friday with thin trading. Calculated from 2026 minute prices of a gold contract that tracks spot, so your broker will differ a little.",
+     "tint": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "k": "list",
+     "title": "Mistakes to avoid",
+     "items": [
+      "Entering in the first seconds, when the spread is widest.",
+      "Trading only the headline. Wages and revisions can reverse the move.",
+      "Placing a buy stop and a sell stop around the price. A whipsaw can hit both.",
+      "Moving or removing the stop, or adding to a losing trade."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CPI",
+   "name": "CPI inflation",
+   "asof": "2026-12-28",
+   "sum": "A cool number lifted gold and a hot one sank it at first every time in 2026, then other news often took over.",
+   "risk": [
+    [
+     "average first minute",
+     37
+    ],
+    [
+     "worst first minute",
+     68
+    ],
+    [
+     "average CPI day",
+     114
+    ]
+   ],
+   "live": "cpi",
+   "blocks": [
+    {
+     "k": "stats",
+     "rows": [
+      [
+       "9 of 9",
+       "surprises moved the textbook way after 1 and 5 minutes"
+      ],
+      [
+       "5 of 9",
+       "still pointed that way at the daily close"
+      ],
+      [
+       "7 of 10",
+       "ways of following the result with a $10 stop lost"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "Four numbers, most important first",
+     "head": [
+      "Number",
+      "Lifts gold",
+      "Hurts gold"
+     ],
+     "rows": [
+      [
+       "Core CPI, monthly",
+       "Below forecast",
+       "Above forecast"
+      ],
+      [
+       "CPI, monthly",
+       "Below forecast",
+       "Above forecast"
+      ],
+      [
+       "Core CPI, yearly",
+       "Below forecast",
+       "Above forecast"
+      ],
+      [
+       "CPI, yearly",
+       "Below forecast",
+       "Above forecast"
+      ]
+     ],
+     "note": "A tenth of a point is a real surprise. Gasoline swings the headline, so look at core first.",
+     "tint": []
+    },
+    {
+     "k": "plan",
+     "title": "Plan for the next release",
+     "steps": [
+      [
+       -30,
+       "Read the final forecast, the gold price and your levels."
+      ],
+      [
+       -15,
+       "Go flat: close gold positions and delete pending orders."
+      ],
+      [
+       0,
+       "Hands off. Read the numbers against the forecast."
+      ],
+      [
+       5,
+       "Name the outcome: cool, in line, hot or mixed."
+      ],
+      [
+       45,
+       "Earliest time to consider a trade, only if the spread is normal and gold agrees with the numbers. One small position with a stop set on entry."
+      ]
+     ],
+     "note": "One attempt only. No trade at all is also a good result. The waiting times are suggestions, not tested rules."
+    },
+    {
+     "k": "table",
+     "title": "What usually follows",
+     "head": [
+      "Outcome",
+      "Gold",
+      "What 2026 showed"
+     ],
+     "rows": [
+      [
+       "Cooler than forecast",
+       "Bullish",
+       "First jump up 5 of 5 times, average +$28 after a minute"
+      ],
+      [
+       "All in line",
+       "No edge",
+       "Dipped first all 3 times"
+      ],
+      [
+       "Hotter than forecast",
+       "Bearish",
+       "First drop 4 of 4 times, average -$24 after a minute"
+      ],
+      [
+       "Core and headline disagree",
+       "Whipsaw risk",
+       "Did not happen in 2026. Stay out"
+      ]
+     ],
+     "note": "Averages of 3 to 5 days each, so one day can shift them a lot.",
+     "tint": []
+    },
+    {
+     "k": "levels",
+     "title": "Gold levels to watch, set 24 Dec",
+     "rows": [
+      [
+       3855,
+       "9 Dec high"
+      ],
+      [
+       3748,
+       "Mid-December highs"
+      ],
+      [
+       3688,
+       "21 Dec high. A daily close above is the bullish trigger"
+      ],
+      [
+       3568,
+       "December lows. A daily close below is the bearish trigger"
+      ],
+      [
+       3503,
+       "20 Nov low"
+      ],
+      [
+       3427,
+       "2026 low, 25 Nov"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "All 12 reports of 2026",
+     "head": [
+      "Date",
+      "Result",
+      "Core m/m, %",
+      "CPI m/m, %",
+      "1 min",
+      "5 min",
+      "1 hour",
+      "4 hours",
+      "Day"
+     ],
+     "rows": [
+      [
+       "13 Jan",
+       "Cool",
+       "0.2 / 0.3",
+       "0.3 / 0.3",
+       "+$10",
+       "+$12",
+       "+$15",
+       "+$8",
+       "-0.3%"
+      ],
+      [
+       "13 Feb",
+       "Cool",
+       "0.3 / 0.3",
+       "0.2 / 0.3",
+       "+$26",
+       "+$26",
+       "+$36",
+       "+$49",
+       "+1.7%"
+      ],
+      [
+       "11 Mar",
+       "In line",
+       "0.2 / 0.2",
+       "0.3 / 0.3",
+       "-$3",
+       "-$9",
+       "-$10",
+       "-$24",
+       "-0.3%"
+      ],
+      [
+       "10 Apr",
+       "Cool",
+       "0.2 / 0.3",
+       "0.9 / 0.9",
+       "+$11",
+       "+$15",
+       "+$11",
+       "-$5",
+       "-0.4%"
+      ],
+      [
+       "12 May",
+       "Hot",
+       "0.4 / 0.3",
+       "0.6 / 0.6",
+       "-$5",
+       "-$5",
+       "-$7",
+       "-$30",
+       "-0.4%"
+      ],
+      [
+       "10 Jun",
+       "Cool",
+       "0.2 / 0.3",
+       "0.5 / 0.5",
+       "+$31",
+       "+$22",
+       "+$9",
+       "-$12",
+       "-4.4%"
+      ],
+      [
+       "14 Jul",
+       "Cool",
+       "0.0 / 0.2",
+       "-0.4 / -0.1",
+       "+$59",
+       "+$67",
+       "+$51",
+       "+$30",
+       "+1.3%"
+      ],
+      [
+       "12 Aug",
+       "In line",
+       "0.2 / 0.2",
+       "0.1 / 0.1",
+       "-$34",
+       "-$4",
+       "-$12",
+       "-$6",
+       "+0.9%"
+      ],
+      [
+       "11 Sep",
+       "Hot",
+       "0.3 / 0.2",
+       "0.4 / 0.4",
+       "-$43",
+       "-$11",
+       "+$49",
+       "+$14",
+       "+0.7%"
+      ],
+      [
+       "14 Oct",
+       "Hot",
+       "0.3 / 0.2",
+       "0.6 / 0.6",
+       "-$26",
+       "-$39",
+       "-$63",
+       "-$74",
+       "-1.3%"
+      ],
+      [
+       "10 Nov",
+       "Hot",
+       "0.3 / 0.2",
+       "0.4 / 0.3",
+       "-$21",
+       "-$27",
+       "-$18",
+       "-$51",
+       "-2.6%"
+      ],
+      [
+       "10 Dec",
+       "In line",
+       "0.2 / 0.2",
+       "-0.1 / -0.1",
+       "-$4",
+       "-$18",
+       "-$16",
+       "-$84",
+       "-4.0%"
+      ]
+     ],
+     "note": "Actual / forecast. Calculated from 2026 minute prices of a gold contract that tracks spot, so your broker will differ a little.",
+     "tint": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "k": "list",
+     "title": "Mistakes to avoid",
+     "items": [
+      "Thinking \"inflation is up, so buy gold\". Every hot surprise pushed gold down first.",
+      "Comparing with last month. Gold reacts to the forecast.",
+      "Holding because the first move was right. It often faded within hours."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FED",
+   "name": "Fed decision",
+   "asof": "2026-12-28",
+   "sum": "The rate itself was never the surprise. The statement and the press conference are two separate events.",
+   "risk": [
+    [
+     "average first minute",
+     26
+    ],
+    [
+     "average first 2 hours",
+     95
+    ],
+    [
+     "worst first 2 hours",
+     160
+    ]
+   ],
+   "live": "fed",
+   "blocks": [
+    {
+     "k": "stats",
+     "rows": [
+      [
+       "8 of 8",
+       "decisions matched the forecast in 2026"
+      ],
+      [
+       "4 of 8",
+       "press conferences reversed the first move"
+      ],
+      [
+       "7 of 8",
+       "days gold moved against the US 2-year yield"
+      ]
+     ]
+    },
+    {
+     "k": "plan",
+     "title": "Plan for the next release",
+     "steps": [
+      [
+       -30,
+       "Read the final forecast, the gold price and your levels."
+      ],
+      [
+       -15,
+       "Go flat: close gold positions and delete pending orders."
+      ],
+      [
+       0,
+       "Hands off. Read the numbers against the forecast."
+      ],
+      [
+       30,
+       "Press conference starts. Still hands off, the first move can reverse here."
+      ],
+      [
+       90,
+       "Earliest time to consider a trade, only if the spread is normal and gold agrees with the numbers. One small position with a stop set on entry."
+      ]
+     ],
+     "note": "One attempt only. No trade at all is also a good result. The waiting times are suggestions, not tested rules."
+    },
+    {
+     "k": "table",
+     "title": "Possible outcomes in January",
+     "head": [
+      "Outcome",
+      "Gold",
+      "Why"
+     ],
+     "rows": [
+      [
+       "No hike",
+       "Strongly bullish",
+       "The biggest surprise"
+      ],
+      [
+       "Hike, \"that may be enough\"",
+       "Bullish",
+       "Can start with a dip on the headline"
+      ],
+      [
+       "Hike, no hint about March",
+       "No edge",
+       "Direction is decided at the press conference"
+      ],
+      [
+       "Hike, \"more to do\"",
+       "Bearish",
+       "Closest to 16 September, down $87 after 2 hours"
+      ],
+      [
+       "Hike of 0.50",
+       "Strongly bearish",
+       "Did not happen in 2026. Stay out"
+      ]
+     ],
+     "note": "Estimates, a draft until payrolls and CPI are out in January.",
+     "tint": []
+    },
+    {
+     "k": "levels",
+     "title": "Gold levels to watch, set 24 Dec",
+     "rows": [
+      [
+       3855,
+       "9 Dec high"
+      ],
+      [
+       3748,
+       "Mid-December highs"
+      ],
+      [
+       3688,
+       "21 Dec high. A daily close above is the bullish trigger"
+      ],
+      [
+       3568,
+       "December lows. A daily close below is the bearish trigger"
+      ],
+      [
+       3503,
+       "20 Nov low"
+      ],
+      [
+       3427,
+       "2026 low, 25 Nov"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "All 8 decisions of 2026",
+     "head": [
+      "Date",
+      "Did",
+      "Tone",
+      "1 min",
+      "30 min",
+      "Press conf.",
+      "2 hours",
+      "Day",
+      "2h range"
+     ],
+     "rows": [
+      [
+       "28 Jan",
+       "Hold",
+       "Neutral",
+       "+$9",
+       "-$1",
+       "+$70",
+       "+$93",
+       "+4.8%",
+       "$124"
+      ],
+      [
+       "18 Mar",
+       "Hold",
+       "Neutral",
+       "+$6",
+       "-$3",
+       "-$36",
+       "-$45",
+       "-3.7%",
+       "$60"
+      ],
+      [
+       "29 Apr",
+       "Hold",
+       "Hawkish",
+       "-$4",
+       "-$13",
+       "+$8",
+       "-$2",
+       "-1.1%",
+       "$33"
+      ],
+      [
+       "17 Jun",
+       "Hold",
+       "Hawkish",
+       "-$31",
+       "-$87",
+       "-$65",
+       "-$143",
+       "-1.7%",
+       "$160"
+      ],
+      [
+       "29 Jul",
+       "Hold",
+       "Dovish",
+       "+$31",
+       "+$22",
+       "+$16",
+       "+$0",
+       "+1.0%",
+       "$71"
+      ],
+      [
+       "16 Sep",
+       "Hike",
+       "Hawkish",
+       "-$21",
+       "-$37",
+       "-$67",
+       "-$87",
+       "-0.6%",
+       "$133"
+      ],
+      [
+       "28 Oct",
+       "Hold",
+       "Neutral",
+       "-$1",
+       "-$5",
+       "+$17",
+       "+$32",
+       "+0.1%",
+       "$49"
+      ],
+      [
+       "9 Dec",
+       "Hike",
+       "Hawkish",
+       "-$30",
+       "-$53",
+       "+$37",
+       "+$64",
+       "+1.9%",
+       "$134"
+      ]
+     ],
+     "note": "Tone is judged after the fact. Calculated from 2026 minute prices of a gold contract that tracks spot, so your broker will differ a little.",
+     "tint": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "k": "list",
+     "title": "Mistakes to avoid",
+     "items": [
+      "Thinking \"they raised rates, so sell gold\". On 9 December gold closed up 1.9% after a hike.",
+      "Trading the first candle. After 5 minutes, direction matched the 2-hour result in 14 of 24 meetings, close to a coin flip.",
+      "Believing calm means safe. 28 January did nothing for 30 minutes, then ran $139."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MINUTES",
+   "name": "Fed minutes",
+   "asof": "2026-12-28",
+   "sum": "The minutes are not a trend signal. They describe a meeting held three weeks earlier and barely move gold.",
+   "risk": [
+    [
+     "average first minute",
+     5
+    ]
+   ],
+   "live": "fed",
+   "blocks": [
+    {
+     "k": "stats",
+     "rows": [
+      [
+       "$5",
+       "average first-minute range in 2026"
+      ],
+      [
+       "4 of 7",
+       "30-minute moves still held a day later"
+      ],
+      [
+       "1 of 7",
+       "still held 5 days later"
+      ]
+     ]
+    },
+    {
+     "k": "list",
+     "title": "What to look for on 31 December",
+     "items": [
+      "How many officials wanted another hike soon.",
+      "Worries about the strong dollar or weak hiring.",
+      "Thin New Year trading, which can make a small surprise move the price more than usual."
+     ]
+    },
+    {
+     "k": "table",
+     "title": "The 7 releases of 2026",
+     "head": [
+      "US date",
+      "1st min range",
+      "30 min",
+      "1 hour",
+      "1 day",
+      "5 days"
+     ],
+     "rows": [
+      [
+       "18 Feb",
+       "$6",
+       "-$9",
+       "-$7",
+       "-$6",
+       "+$215"
+      ],
+      [
+       "8 Apr",
+       "$8",
+       "-$12",
+       "-$29",
+       "+$64",
+       "+$58"
+      ],
+      [
+       "20 May",
+       "$2",
+       "+$4",
+       "+$11",
+       "+$20",
+       "-$81"
+      ],
+      [
+       "8 Jul",
+       "$6",
+       "+$4",
+       "+$19",
+       "+$71",
+       "-$3"
+      ],
+      [
+       "19 Aug",
+       "$5",
+       "-$11",
+       "+$8",
+       "+$33",
+       "+$111"
+      ],
+      [
+       "7 Oct",
+       "$1",
+       "+$1",
+       "-$1",
+       "+$23",
+       "-$26"
+      ],
+      [
+       "18 Nov",
+       "$6",
+       "-$10",
+       "-$16",
+       "-$58",
+       "-$200"
+      ]
+     ],
+     "note": "Over 55 releases from 2020 to 2026, the 30-minute direction held a day later 28 times. That is a coin flip.",
+     "tint": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CASTERS",
+   "name": "NFP forecasters",
+   "asof": "2026-12-28",
+   "sum": "Use top forecasters as a guide, not as a trade signal. Their lean was right half the time in 2026.",
+   "live": "nfp",
+   "blocks": [
+    {
+     "k": "stats",
+     "rows": [
+      [
+       "17 of 34",
+       "times three public forecasters picked the right side of the consensus"
+      ],
+      [
+       "6 of 12",
+       "for Kalshi traders, 24 hours before"
+      ],
+      [
+       "4 of the last 7",
+       "reports landed outside every forecast in the survey"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "Ten best long-term records",
+     "head": [
+      "Rank",
+      "Forecaster",
+      "Points",
+      "Top 10s",
+      "Last seen"
+     ],
+     "rows": [
+      [
+       "1",
+       "Ryan Sweet, Oxford Economics",
+       "39",
+       "5",
+       "2021"
+      ],
+      [
+       "2",
+       "Avery Shenfeld, CIBC",
+       "38",
+       "4",
+       "2021"
+      ],
+      [
+       "3",
+       "Russell Price, Ameriprise",
+       "33",
+       "5",
+       "Mid 2026"
+      ],
+      [
+       "4",
+       "Christophe Barraud, Lior Global",
+       "29",
+       "6",
+       "Mid 2026"
+      ],
+      [
+       "5",
+       "Goldman Sachs team",
+       "28",
+       "4",
+       "2019"
+      ],
+      [
+       "6",
+       "UBS team",
+       "27",
+       "3",
+       "Mid 2026"
+      ],
+      [
+       "7=",
+       "Derek Holt, Scotiabank",
+       "26",
+       "4",
+       "Mid 2026"
+      ],
+      [
+       "7=",
+       "Wesbury and Stein, First Trust",
+       "26",
+       "3",
+       "2015"
+      ],
+      [
+       "9",
+       "Oxford Economics team",
+       "24",
+       "7",
+       "2025"
+      ],
+      [
+       "10",
+       "Jim O'Sullivan, ex TD Securities",
+       "23",
+       "4",
+       "2021"
+      ]
+     ],
+     "note": "Points calculated from 15 of Bloomberg's payrolls rankings (2012 to mid 2026), as republished by Christophe Barraud: 10 for first place, 1 for tenth.",
+     "tint": []
+    },
+    {
+     "k": "table",
+     "title": "Where to find free forecasts",
+     "head": [
+      "Who",
+      "Where",
+      "When"
+     ],
+     "rows": [
+      [
+       "First Trust",
+       "Monday Morning Outlook",
+       "Monday of payrolls week"
+      ],
+      [
+       "CIBC",
+       "The Week Ahead",
+       "The week before"
+      ],
+      [
+       "Scotiabank",
+       "Global Week Ahead",
+       "The Friday before"
+      ],
+      [
+       "Continuum Economics",
+       "Data previews",
+       "1 to 3 weeks before"
+      ],
+      [
+       "Fifth Third",
+       "Economic Weekly",
+       "Tuesday of payrolls week"
+      ]
+     ],
+     "note": "Always check the date on the page. Some change their number before the release.",
+     "tint": []
+    }
+   ]
+  },
+  {
+   "id": "WINRATE",
+   "name": "News win rates",
+   "asof": "2026-12-28",
+   "sum": "400 entry and exit rules were tested on 45 releases. None was reliable.",
+   "blocks": [
+    {
+     "k": "stats",
+     "rows": [
+      [
+       "30 of 45",
+       "wins for the best-looking rule in 2025 and 2026"
+      ],
+      [
+       "55 of 117",
+       "wins for the same rule in 2020 to 2024, and it lost money"
+      ],
+      [
+       "22 of 22",
+       "payrolls releases spiked in the release minute, $28 on average"
+      ]
+     ]
+    },
+    {
+     "k": "table",
+     "title": "How often gold was on the textbook side",
+     "head": [
+      "After",
+      "NFP",
+      "CPI"
+     ],
+     "rows": [
+      [
+       "1 minute",
+       "18 of 22",
+       "17 of 18"
+      ],
+      [
+       "5 minutes",
+       "19 of 22",
+       "15 of 18"
+      ],
+      [
+       "30 minutes",
+       "18 of 22",
+       "11 of 18"
+      ],
+      [
+       "1 hour",
+       "19 of 22",
+       "13 of 18"
+      ],
+      [
+       "4 hours",
+       "14 of 22",
+       "11 of 18"
+      ]
+     ],
+     "note": "Being right is not a trade win. Most of the move happens in the first minute, before you can read the number.",
+     "tint": []
+    },
+    {
+     "k": "table",
+     "title": "Trade rules after costs, 2025 and 2026",
+     "head": [
+      "Rule",
+      "NFP won",
+      "CPI won",
+      "Average, both"
+     ],
+     "rows": [
+      [
+       "Follow gold's move, enter at 30 min, $20 stop, $20 target",
+       "15 of 22",
+       "15 of 23",
+       "+$6.19"
+      ],
+      [
+       "Trade the result at 1 min, $10 stop",
+       "7 of 22",
+       "1 of 18",
+       "+$1.41"
+      ],
+      [
+       "Trade the result at 5 min, $10 stop, $20 target",
+       "9 of 22",
+       "4 of 18",
+       "-$3.33"
+      ]
+     ],
+     "note": "Per ounce. The first rule averaged -$1.48 a trade in 2020 to 2024. Past results do not predict future ones.",
+     "tint": [
+      3
+     ]
+    },
+    {
+     "k": "list",
+     "title": "Entering 5 minutes before payrolls",
+     "items": [
+      "A $10 stop was hit within an hour on 12 of 22 buys and 13 of 22 sells.",
+      "You are guessing the surprise, and public forecasters got that right half the time."
+     ]
+    }
+   ]
+  }
+ ]
+}
