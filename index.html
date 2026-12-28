@@ -20,7 +20,7 @@ a{color:var(--cyan)}
 #go{background:#0b7a35;color:#fff;padding:5px 12px;font-weight:700}
 #clocks{color:var(--white);white-space:nowrap}#clocks i{font-style:normal;color:var(--dim)}
 #keys{display:flex;overflow-x:auto;background:#5a0f0c}
-#keys button{padding:5px 12px;color:#fff;white-space:nowrap;border-right:1px solid #000;cursor:pointer}
+#keys button{flex:none;padding:5px 12px;color:#fff;white-space:nowrap;border-right:1px solid #000;cursor:pointer}
 #keys button[aria-pressed=true]{background:var(--amber);color:#000}
 #head{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line)}
 #px{font-size:30px;font-weight:700;color:var(--white);line-height:1.1}
@@ -37,7 +37,7 @@ section>h2 button{cursor:pointer;padding:0 4px;color:#fff}
 .tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
 #GP{grid-column:1/11;grid-row:1}#MKT{grid-column:11/19;grid-row:1}#ECO{grid-column:19/25;grid-row:1}
 #TECH{grid-column:1/8;grid-row:2}#RISK{grid-column:8/14;grid-row:2}#FUND{grid-column:14/19;grid-row:2}#TOP{grid-column:19/25;grid-row:2}
-#SRC,#HELP{display:none}
+#SRC,#HELP,#BOOK{display:none}
 #grid.max{display:block}#grid.max section{display:none}#grid.max section.on{display:flex;height:100%}
 table{border-collapse:collapse;width:100%}td,th{padding:2px 5px;text-align:right;border-bottom:1px solid #1d1709;font-weight:400}
 th{color:var(--dim)}td:first-child,th:first-child{text-align:left}td{color:var(--white)}td:first-child{color:var(--amber)}
@@ -60,6 +60,11 @@ select option{background:#120d05}
 }
 @media(max-width:600px){#perp,#minis,section>h2 small{display:none}section>h2 button{margin-left:auto}#px{font-size:26px}}
 .nw{display:block;color:var(--white);text-decoration:none;padding:4px 0;border-bottom:1px solid #1d1709}.nw.hot{color:var(--amber)}.nw:hover{background:#1a1409}@media(max-width:1100px){.nw{padding:9px 0}#topw:not(.tv){max-height:70vh}}
+#btabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}#btabs button{border:1px solid var(--dim);padding:5px 12px;cursor:pointer}#btabs button[aria-pressed=true]{background:var(--amber);color:#000}
+#bookb{columns:2 520px;column-gap:28px}#bookb>div{break-inside:avoid;margin-bottom:14px}#bookb>div.wide{padding-top:6px}#bookb>div.wide{column-span:all}#bookb h3{margin-top:0}#bookb .scroll{overflow-x:auto}#bookb td{vertical-align:top}#bookb ul{margin:4px 0;padding-left:18px;color:var(--white)}#bookb li{margin:3px 0}
+.lead{font-size:16px;color:var(--white);margin:0 0 6px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats b{display:block;font-size:22px;color:var(--white);line-height:1.2}
+.txt td{text-align:left}.txt th{text-align:left}#next button{color:var(--cyan);text-decoration:underline;cursor:pointer;padding:0;text-align:left}
+@media(max-width:1100px){#btabs button{padding:10px 12px}#next button{padding:5px 0}}@media(max-width:600px){.stats b{font-size:18px}.num td,.num th{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -87,6 +92,7 @@ select option{background:#120d05}
 </form><div id="rout"></div></div></section>
 <section id="FUND"><h2><em>FUND</em> Fed, jobs, funds<small>official data</small></h2><div class="body"><div id="odds"></div><div id="rates">Loading rates</div><div id="bls"></div><div id="cot"></div><div id="crowd"></div></div></section>
 <section id="TOP"><h2><em>TOP</em> Headlines<small>open the story in a new tab</small></h2><div class="body tv" id="topw"></div></section>
+<section id="BOOK"><h2><em>BOOK</em> Playbooks<small id="bookup"></small></h2><div class="body"><div id="btabs" role="group" aria-label="Playbook"></div><div id="bookb">Loading playbooks</div></div></section>
 <section id="SRC"><h2><em>SRC</em> Is my data live?</h2><div class="body" id="srcb"></div></section>
 <section id="HELP"><h2><em>HELP</em> Commands</h2><div class="body">
 <table><tr><th>Type</th><th style="text-align:left">What you get</th></tr><tbody id="helpt"></tbody></table>
@@ -117,7 +123,9 @@ const SRC={
  wire:{n:'investingLive',w:'Trading headlines',max:5400,feed:1},
  fed:{n:'Federal Reserve',w:'Press releases and speeches',max:5400,feed:1},
  fedOdds:{n:'Kalshi Fed odds',w:'Next Fed decision',max:5400,feed:1},
- nfpOdds:{n:'Kalshi payrolls odds',w:'Next jobs report',max:5400,feed:1}};
+ nfpOdds:{n:'Kalshi payrolls odds',w:'Next jobs report',max:5400,feed:1},
+ moves:{n:'Release recorder',w:'Gold after each release, for BOOK',max:5400,feed:1},
+ books:{n:'Playbooks',w:'BOOK panel',max:null}};
 const ok=(k,ts,note='')=>Object.assign(SRC[k],{ts,note,err:null}),bad=(k,e)=>SRC[k].err=String(e.message||e);
 async function J(u,o={}){const r=await fetch(u,{...o,signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 const every=(f,s)=>{const run=()=>{if(!document.hidden)f()};f();setInterval(run,s*1000);wake.push(f)},wake=[];
@@ -209,7 +217,7 @@ async function bls(){let c=store.get('bls2',null);const fc=feed?.bls;if(fc?.v&&(
 const FEED='https://raw.githubusercontent.com/raffiyakti1212-web/gold-terminal/data/data.json';let feed=null;
 const HOT=/\b(gold|bullion|xau|fed|fomc|powell|cpi|pce|inflation|payrolls?|nfp|jobs|yields?|treasury|dollar|rates?|tariffs?|war|strikes?|iran|russia|china|cuba)\b/i;
 async function pull(){try{const d=await J(FEED);if(!(d.at>0))throw Error('empty');if(!feed||d.at>=feed.at)feed=d;for(const k in SRC)if(SRC[k].feed){const f=feed[k];if(f?.v)ok(k,f.at);if(f?.err)bad(k,f.err)}}catch(e){for(const k in SRC)if(SRC[k].feed)bad(k,'collector unreachable: '+(e.message||e))}
- try{news()}catch(e){bad('wire',e)}try{odds()}catch(e){bad('fedOdds',e)}bls()}
+ try{news()}catch(e){bad('wire',e)}try{odds()}catch(e){bad('fedOdds',e)}bls();book()}
 function news(){const L=[['wire','investingLive'],['fed','Fed']].flatMap(([k,n])=>(feed?.[k]?.v||[]).map(x=>({...x,s:n,k}))).filter(x=>/^https?:/.test(x.link)&&x.t<Date.now()+36e5).sort((a,b)=>b.t-a.t).filter(x=>x.k!='fed'||Date.now()-x.t<14*864e5).slice(0,60);
  if(!L.length){if(!news.tv){news.tv=1;$('topw').className='body tv';tv('topw','timeline',{feedMode:'all_symbols',displayMode:'compact'})}return}
  news.tv=0;$('topw').className='body';$('topw').innerHTML=`<p class="note" style="margin-top:0">Collected ${fage((Date.now()-(feed.wire?.at||feed.at))/1000)} ago. Too slow for trading a release.</p>`+L.map(x=>`<a class="nw${HOT.test(x.title)?' hot':''}" href="${esc(x.link)}" target="_blank" rel="noopener"><span class="d">${esc(new Intl.DateTimeFormat('en-GB',{...(Date.now()-x.t>72e6?{day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit'}).format(x.t))} ${esc(x.s)}</span> ${esc(x.title)}</a>`).join('')}
@@ -218,10 +226,37 @@ function odds(){let h='';const o=feed?.fedOdds?.v,n=feed?.nfpOdds?.v,t=feed?.tre
  if(live(n)){const r=n.rows.filter(x=>[0,50000,100000,150000].includes(+x.strike)&&x.strike!=null).sort((a,b)=>a.strike-b.strike);if(r.length)h+=`<h3>Payrolls odds, ${dt(n.close)} (Kalshi)</h3><table>${r.map(x=>`<tr><td>${esc(x.name)}<td>${nf(x.p*100,0)}%</tr>`).join('')}</table>`}
  if(t){const c=(a,b)=>{const v=Math.round((a-b)*100);return`<td class="d" style="white-space:nowrap">${v>0?'+':''}${v} bp`};h+=`<h3>US yields, ${esc(t.date)} close (Treasury)</h3><table><tr><td>2 year<td>${nf(t.y2)}%${c(t.y2,t.p2)}</tr><tr><td>10 year<td>${nf(t.y10)}%${c(t.y10,t.p10)}</tr><tr><td>10 year real<td>${nf(t.r10)}%${c(t.r10,t.pr10)}</tr>${t.date==t.realDate?`<tr><td>Expected inflation, 10 year<td>${nf(t.y10-t.r10)}%<td></tr>`:''}</table>`}
  $('odds').innerHTML=h}
+/* ---------- playbooks: text and tables from playbooks.json, live numbers added here ---------- */
+let BK=null,cur=store.get('book','NFP');
+async function books(){try{const u=location.protocol.startsWith('http')?'playbooks.json':FEED.replace('/data/data.json','/main/playbooks.json'),d=await J(u);if(!d.books?.length)throw Error('empty');BK=d;if(!BK.books.some(b=>b.id==cur))cur=BK.books[0].id;ok('books',Date.now(),'updated '+d.updated)}catch(e){bad('books',e);if(!BK)$('bookb').textContent='Playbooks did not load. They retry every 10 minutes.'}book()}
+const when=t=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(t),hm=t=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit'}).format(t),tone=v=>/^\+/.test(v)?'up':/^-[$\d]/.test(v)?'dn':'';
+const live=x=>x?.v&&Date.parse(x.v.close)>Date.now()?x.v:null;
+function oddsFor(k){const pc=x=>nf(x*100,0)+'%',h=(t,rows,f)=>`<h3>${t}</h3><table>${rows.map(([a,b,c])=>`<tr><td>${esc(a)}<td>${pc(b)}${c?`<td class="${c=='Bullish'?'up':c=='Bearish'?'dn':'d'}">${c} gold`:''}</tr>`).join('')}</table><p class="note">Traders' odds from Kalshi, ${fage((Date.now()-f.at)/1000)} old. They are not a forecast you can rely on.</p>`;
+ if(k=='nfp'){const o=live(feed?.nfpOdds),g=n=>o?.rows.find(x=>x.strike!=null&&+x.strike==n)?.p,a=g(50000),b=g(150000);return a!=null&&b!=null?h('Odds now, next payrolls',[['Below 50,000',1-a,'Bullish'],['50,000 to 150,000',Math.max(a-b,0),'Neutral'],['Above 150,000',b,'Bearish']],feed.nfpOdds)+'<p class="note">The bands are estimates. Reset them around the consensus once it is out.</p>':''}
+ if(k=='fed'){const o=live(feed?.fedOdds);return o?h('Odds now, next Fed decision',[...o.rows].sort((a,b)=>b.p-a.p).slice(0,3).map(x=>[x.name,x.p]),feed.fedOdds):''}
+ if(k=='cpi')return[['coreOdds','core CPI, monthly'],['cpiOdds','CPI, monthly'],['cpiYoyOdds','CPI, yearly']].map(([q,n])=>{const o=live(feed?.[q]);if(!o)return'';const rs=o.rows.filter(x=>x.p>.03&&x.p<.97).sort((a,b)=>(a.strike??0)-(b.strike??0)).slice(0,6);return rs.length?h('Odds now, '+n,rs.map(x=>[x.name,x.p]),feed[q]):''}).join('');return''}
+function book(){if(!BK)return;const b=BK.books.find(x=>x.id==cur),now=Date.now(),px=best()?.p,e=BK.events.find(x=>x.book==(cur=='CASTERS'?'NFP':cur)&&x.t>now-9e5);
+ $('bookup').textContent='text updated '+BK.updated;$('btabs').innerHTML=BK.books.map(x=>`<button data-b="${esc(x.id)}" aria-pressed="${x.id==cur}">${esc(x.name)}</button>`).join('');
+ const per=num('lots')*num('oz')*S.idr,bal=num('bal'),out=[`<div class="wide"><p class="lead">${esc(b.sum)}</p>${e?`<div class="w">Next: ${esc(when(e.t))}, your time</div>`:''}</div>`];
+ const od=b.live?oddsFor(b.live):'';if(od)out.push(`<div>${od}</div>`);
+ if(b.risk&&per>0)out.push(`<div><h3>What a normal swing costs at your RISK size, ${nf(num('lots'))} lot</h3><table>${b.risk.map(([n,v])=>`<tr><td>$${v}, ${esc(n)}<td class="dn">${nf(v*per,0)} IDR<td>${bal>0?nf(v*per/bal*100,0)+'% of balance':''}</tr>`).join('')}</table><p class="note">Uses the lots and balance typed into RISK on this device.</p></div>`);
+ const mv=Object.values(feed?.moves?.v||{}).filter(x=>x.book==cur).sort((x,y)=>y.t-x.t).slice(0,4),M=v=>v==null?'<td>--':`<td class="${cl(v)}">${sg(v,1)}`;
+ if(mv.length)out.push(`<div><h3>Latest releases, recorded automatically</h3><table><tr><th>Release<th>1 min<th>5 min<th>30 min<th>1 hour<th>4 hours</tr>${mv.map(x=>`<tr><td>${esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(x.t))}${M(x.m1)}${M(x.m5)}${M(x.m30)}${M(x.m60)}${M(x.m240)}</tr>`).join('')}</table><p class="note">Dollars per ounce, gold perpetual, from the last price before the release.</p></div>`);
+ for(const k of b.blocks){const t=k.title?`<h3>${esc(k.title)}</h3>`:'',n=k.note?`<p class="note">${esc(k.note)}</p>`:'';
+  if(k.k=='stats')out.push(`<div class="stats">${k.rows.map(([a,c])=>`<span><b>${esc(a)}</b>${esc(c)}</span>`).join('')}</div>`);
+  else if(k.k=='list')out.push(`<div>${t}<ul>${k.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${n}</div>`);
+  else if(k.k=='table')out.push(`<div${k.head.length>6?' class="wide"':''}>${t}<div class="scroll"><table class="${k.tint.length?'num':'txt'}"><tr>${k.head.map(x=>`<th>${esc(x)}`).join('')}</tr>${k.rows.map(w=>`<tr>${w.map((v,i)=>`<td class="${k.tint.includes(i)?tone(v):''}">${esc(v)}`).join('')}</tr>`).join('')}</table></div>${n}</div>`);
+  else if(k.k=='levels')out.push(`<div>${t}<table>${k.rows.map(([v,d])=>`<tr><td>${nf(v,0)}<td style="text-align:left">${esc(d)}<td class="${px?cl(v-px):''}">${px?sg(v-px,0):''}</tr>`).join('')}</table><p class="note">Last column is the distance from spot now, in dollars. Older levels can be out of date.</p></div>`);
+  else if(k.k=='plan')out.push(`<div>${t}<table class="txt">${k.steps.map(([m,d])=>`<tr><td>${e?hm(e.t+m*6e4):m==0?'Release':(m>0?'+':'')+m+' min'}<td>${esc(d)}</tr>`).join('')}</table>${n}</div>`)}
+ $('bookb').innerHTML=out.join('')+'<div class="wide note">Analysis for learning, not financial advice.</div>'}
+$('btabs').onclick=e=>{const v=e.target.dataset.b;if(v){cur=v;store.set('book',v);book()}};
+function openBook(v){if(v){cur=v;store.set('book',v)}book();show('BOOK')}
+
 async function crowd(){try{const d=await J('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs',dex:'xyz'})}),i=d[0].universe.findIndex(x=>x.name=='xyz:GOLD'),c=d[1][i],f=+c.funding;if(!Number.isFinite(f))throw Error('no data');
  $('crowd').innerHTML=`<h3>Gold perpetual crowd (Hyperliquid)</h3><table><tr><td>${f>=0?'Buyers pay sellers':'Sellers pay buyers'}<td>${nf(Math.abs(f)*24*100,3)}% a day</tr><tr><td>Open interest<td>${nf(+c.openInterest,0)} oz</tr></table><p class="note">The side that pays is the more crowded one.</p>`;ok('crowd',Date.now())}catch(e){bad('crowd',e)}}
 
 /* ---------- event countdown. 2027 dates: White House FY2027 PFEI schedule and Federal Reserve calendar ---------- */
+const EB={'Fed minutes':'MINUTES','Payrolls (NFP)':'NFP','CPI inflation':'CPI','Fed rate decision':'FED'};
 const EV=[['Fed minutes',14,0,['2026-12-30']],
  ['Payrolls (NFP)',8,30,'01-08 02-05 03-05 04-02 05-07 06-04 07-02 08-06 09-03 10-08 11-05 12-03'],
  ['CPI inflation',8,30,'01-13 02-11 03-10 04-13 05-12 06-10 07-14 08-11 09-14 10-14 11-10 12-10'],
@@ -231,7 +266,7 @@ const EV=[['Fed minutes',14,0,['2026-12-30']],
  .flatMap(([n,h,m,d])=>(Array.isArray(d)?d:d.split(' ').map(x=>'2027-'+x)).map(x=>({n,t:nyTime(x,h,m)}))).sort((a,b)=>a.t-b.t);
 function next(){const now=Date.now(),e=EV.filter(x=>x.t>now-9e5).slice(0,4);if(!e.length){$('next').textContent='Event dates end in December 2027. Update the EV list in the file.';return}
  $('next').innerHTML=e.map((x,i)=>{const s=Math.floor((x.t-now)/1000),d=Math.floor(s/86400),c=s<0?'OUT NOW':(d?d+'d ':'')+[s/3600%24,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
-  return`<div class="${i?'':'first'}"><span>${x.n}</span><span class="${s<3600?'dn':'w'}">${i?new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(x.t):c}</span></div>${i?'':`<div class="d"><span>${new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(x.t)}</span></div>`}`}).join('')}
+  return`<div class="${i?'':'first'}">${EB[x.n]?`<button data-b="${EB[x.n]}" title="Open the playbook">${x.n}</button>`:`<span>${x.n}</span>`}<span class="${s<3600?'dn':'w'}">${i?new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(x.t):c}</span></div>${i?'':`<div class="d"><span>${new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(x.t)}</span></div>`}`}).join('')}
 
 /* ---------- risk ---------- */
 const RI=['side','lots','entry','stop','tp','max','bal','lev','oz'],num=i=>parseFloat($('r-'+i).value.replace(/[, ]/g,''));
@@ -251,15 +286,15 @@ const IV={1:'1',5:'5',15:'15',30:'30',60:'60','1H':'60',240:'240','4H':'240',D:'
 function gp(){store.set('gp',gs);$('gpsym').textContent=SY[gs.s][1]+' '+gs.i+(/\d/.test(gs.i)?' min':'');tv('gpw','advanced-chart',{autosize:true,width:undefined,height:undefined,symbol:SY[gs.s][0],interval:gs.i,timezone:zone,theme:'dark',style:'1',backgroundColor:'#000000',gridColor:'rgba(255,160,40,.08)',allow_symbol_change:true,hide_side_toolbar:innerWidth<1100,withdateranges:true})}
 
 /* ---------- commands ---------- */
-const HELP=[['ALL','All panels'],['GP','Chart. Add a time: GP 1, GP 5, GP 15, GP 1H, GP 4H, GP D. Add a market: GP DXY, GP XAG, GP EUR, GP JPY, GP SPX, GP OIL, GP XAU'],['MKT','Dollar, US yields, silver, stocks, oil, rupiah'],['ECO','Countdown and US calendar with forecasts'],['TOP','Headlines'],['TECH','Trend, RSI, ATR and price levels'],['RISK','Loss in rupiah, margin and wipeout distance'],['FUND','Fed and payrolls odds, yields, jobs, inflation, big trader positions'],['SRC','Health of every data source'],['HELP','This list']];
+const HELP=[['ALL','All panels'],['GP','Chart. Add a time: GP 1, GP 5, GP 15, GP 1H, GP 4H, GP D. Add a market: GP DXY, GP XAG, GP EUR, GP JPY, GP SPX, GP OIL, GP XAU'],['MKT','Dollar, US yields, silver, stocks, oil, rupiah'],['ECO','Countdown and US calendar with forecasts'],['TOP','Headlines'],['TECH','Trend, RSI, ATR and price levels'],['RISK','Loss in rupiah, margin and wipeout distance'],['FUND','Fed and payrolls odds, yields, jobs, inflation, big trader positions'],['BOOK','Playbooks. Open one directly: NFP, CPI, FED, MINUTES, CASTERS, WINRATE'],['SRC','Health of every data source'],['HELP','This list']];
 function show(c){const all=c=='ALL';$('grid').classList.toggle('max',!all);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==c));document.querySelectorAll('#keys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));if(c=='SRC')src();scrollTo(0,0)}
-function run(v){const a=v.trim().toUpperCase().split(/\s+/),c=a[0];$('msg').textContent='';if(!c)return;if(!HELP.some(h=>h[0]==c)){$('msg').textContent=`Unknown: ${c}. Type HELP`;return}
+function run(v){const a=v.trim().toUpperCase().split(/\s+/),c=a[0],bk=x=>/^(NFP|CPI|FED|MINUTES|CASTERS|WINRATE)$/.test(x||'')?x:null;$('msg').textContent='';if(!c)return;if(bk(c)||c=='BOOK'){if(a[1]&&!bk(a[1])){$('msg').textContent='Unknown playbook: '+a[1];return}openBook(bk(c)||bk(a[1]));$('cmd').value='';return}if(!HELP.some(h=>h[0]==c)){$('msg').textContent=`Unknown: ${c}. Type HELP`;return}
  if(c=='GP'&&a.length>1){const bad=a.slice(1).filter(x=>!SY[x]&&!IV[x]);if(bad.length){$('msg').textContent='Unknown: '+bad.join(' ');return}for(const x of a.slice(1))if(IV[x])gs.i=IV[x];else gs.s=x;gp()}show(c);$('cmd').value=''}
 $('keys').innerHTML=HELP.map(h=>`<button data-c="${h[0]}">${h[0]}</button>`).join('');$('keys').onclick=e=>e.target.dataset.c&&run(e.target.dataset.c);
 $('helpt').innerHTML=HELP.map(h=>`<tr><td>${h[0]}<td style="text-align:left">${h[1]}</tr>`).join('');
 $('links').innerHTML=[['Kitco gold news','https://www.kitco.com/news'],['investingLive','https://investinglive.com'],['Forex Factory calendar','https://www.forexfactory.com/calendar'],['CME FedWatch','https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html'],['Kalshi Fed odds','https://kalshi.com/markets/kxfeddecision']].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' &nbsp; ');
 document.querySelectorAll('section>h2').forEach(h=>{const b=document.createElement('button');b.textContent='[+]';b.title='Open or close full size';b.setAttribute('aria-label','Open or close '+h.parentNode.id+' full size');b.onclick=()=>show(h.parentNode.classList.contains('on')?'ALL':h.parentNode.id);h.append(b)});
-$('go').onclick=()=>run($('cmd').value);$('cmd').onkeydown=e=>e.key=='Enter'&&run(e.target.value);
+$('next').onclick=e=>e.target.dataset.b&&openBook(e.target.dataset.b);$('go').onclick=()=>run($('cmd').value);$('cmd').onkeydown=e=>e.key=='Enter'&&run(e.target.value);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('msg').textContent='';show('ALL');document.activeElement.blur()}else if(e.key=='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('cmd').focus()}});
 function src(){const closed=shut(Date.now());$('srcb').innerHTML=`<table><tr><th>Source<th>Used for<th>State<th>Data age</tr>${Object.values(SRC).map(s=>{const a=s.ts?(Date.now()-s.ts)/1000:Infinity,[t,c]=!s.ts?s.err?['DOWN','bad']:['WAITING','off']:s==SRC.candles&&s.err?['BACKUP','slow']:s.max?a>s.max?s.feed?['LATE','slow']:closed?['CLOSED','off']:['STALE','bad']:s.err?['OLD COPY','slow']:s.feed?['OK','']:['LIVE','']:s.err?['OLD COPY','slow']:['OK',''];
  return`<tr><td>${esc(s.n)}<td>${esc(s.w)}<td><b class="tag ${c}">${t}</b><td>${s.max?fage(a):esc(s.note||'')}</tr>${s.err?`<tr><td colspan="4" class="d">${esc(s.err)}</tr>`:''}`}).join('')}</table><p class="note">The chart, markets and calendar come from TradingView and show their own status inside the panel. A small D next to a price means delayed. Fed, CFTC and BLS numbers are official but daily, weekly and monthly.</p>`}
@@ -268,8 +303,8 @@ function src(){const closed=shut(Date.now());$('srcb').innerHTML=`<table><tr><th
 show('ALL');gp();
 tv('mktw','market-quotes',{showSymbolLogo:false,symbolsGroups:[{name:'Metals and dollar',symbols:[['OANDA:XAUUSD','Gold'],['OANDA:XAGUSD','Silver'],['CAPITALCOM:DXY','Dollar index'],['OANDA:EURUSD','EURUSD'],['OANDA:USDJPY','USDJPY'],['FX_IDC:USDIDR','USDIDR']].map(([name,displayName])=>({name,displayName}))},{name:'US yields, % (previous days)',symbols:[['FRED:DGS2','2 year'],['FRED:DGS10','10 year'],['FRED:DFII10','10 year real']].map(([name,displayName])=>({name,displayName}))},{name:'Live bonds and risk',symbols:[['OANDA:USB10YUSD','10y bond price'],['OANDA:SPX500USD','S&P 500'],['OANDA:NAS100USD','Nasdaq 100'],['OANDA:WTICOUSD','Oil (WTI)'],['AMEX:GLD','GLD gold fund']].map(([name,displayName])=>({name,displayName}))}]});
 tv('ecow','events',{importanceFilter:'0,1',countryFilter:'us'});
-every(pull,300);sock();every(spotA,10);every(spotB,30);every(silver,60);every(kraken,30);every(tech,60);every(ny,3600);every(hist,1800);every(cot,21600);every(ecb,21600);every(crowd,60);
-setInterval(()=>{head();next();risk();$('clocks').innerHTML=[['JKT','Asia/Jakarta'],['LDN','Europe/London'],['NY','America/New_York']].map(([n,z])=>`<i>${n}</i> ${clk(z)}`).join('  ');if($('SRC').classList.contains('on'))src()},1000);next();
+every(pull,300);every(books,600);sock();every(spotA,10);every(spotB,30);every(silver,60);every(kraken,30);every(tech,60);every(ny,3600);every(hist,1800);every(cot,21600);every(ecb,21600);every(crowd,60);
+setInterval(()=>{head();next();risk();$('clocks').innerHTML=[['JKT','Asia/Jakarta'],['LDN','Europe/London'],['NY','America/New_York']].map(([n,z])=>`<i>${n}</i> ${clk(z)}`).join('  ');if($('SRC').classList.contains('on'))src()},1000);setInterval(()=>{if($('BOOK').classList.contains('on')&&!getSelection().toString())book()},30000);next();
 }
 </script>
 </body>
