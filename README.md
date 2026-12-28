@@ -10,7 +10,7 @@ A free live terminal for XAUUSD in one web page. Open `index.html` in a desktop 
 | Euro and dollar, weekend gold token (PAXG) | Kraken | 30 seconds |
 | Rupiah rate | xaus.com, backed up by ECB rates via Frankfurter | daily |
 | Chart, markets, calendar | TradingView widgets (free, not open source) | set by TradingView |
-| Headlines | investingLive, Federal Reserve * | when collected |
+| Headlines | investingLive, Federal Reserve, BBC * | when collected |
 | Fed, payrolls and CPI odds | Kalshi * | when collected |
 | Real and normal yields | US Treasury * | daily |
 | Payrolls, unemployment, CPI | BLS * | monthly |
@@ -21,7 +21,9 @@ A free live terminal for XAUUSD in one web page. Open `index.html` in a desktop 
 
 `BOOK` holds the playbooks. Their text and 2026 tables are in `playbooks.json`; odds, countdown, distance to levels and swing cost are added live, and the collector records gold's move after each payrolls, CPI, Fed and Fed minutes release.
 
-Commands: `GP 15`, `GP DXY 1H`, `MKT`, `ECO`, `TOP`, `TECH`, `RISK`, `FUND`, `BOOK`, `NFP`, `CPI`, `FED`, `SRC`, `HELP`, `ALL`. Press `/` for the command line and `Esc` for all panels.
+`INTEL` rates each headline of the last 3 days with the fixed word rules in `collector/intel.mjs`: impact, the usual direction for gold and why. It adds a price zone and what gold did 5, 30 and 60 minutes later compared with the usual half hour at that time of day. The rules are not a model or a forecast and can misread a headline. The first-hour figures for big events are averages of the 2026 releases and need a yearly update.
+
+Commands: `GP 15`, `GP DXY 1H`, `MKT`, `ECO`, `TOP`, `TECH`, `RISK`, `FUND`, `INTEL`, `BOOK`, `NFP`, `CPI`, `FED`, `SRC`, `HELP`, `ALL`. Press `/` for the command line and `Esc` for all panels.
 
 `RISK` inputs stay in your own browser. Event dates for 2027 are in the `EV` list and need a yearly update.
 
