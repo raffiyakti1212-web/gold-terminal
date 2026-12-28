@@ -49,18 +49,6 @@ async function fed() {
   if (!v.length) throw Error('no items');
   return v.map(({title, link, t}) => ({title, link, t}));
 }
-async function gdelt() {
-  const u = 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('("gold price" OR "gold prices" OR bullion) sourcelang:english') + '&mode=artlist&format=json&maxrecords=40&timespan=24h&sort=datedesc';
-  const seen = new Set, v = [];
-  for (const a of JSON.parse(await get(u).catch(async e => { await wait(12000); return get(u); })).articles ?? []) {
-    const title = text(a.title ?? '').slice(0, 220), k = title.toLowerCase().slice(0, 60);
-    if (!/gold|bullion/i.test(title) || seen.has(k) || !/^https?:\/\//.test(a.url)) continue;
-    seen.add(k);
-    v.push({title, link: a.url, site: String(a.domain).slice(0, 60), t: Date.parse(a.seendate.replace(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/, '$1-$2-$3T$4:$5:$6Z'))});
-  }
-  if (!v.length) throw Error('no headlines');
-  return v.slice(0, 20);
-}
 async function kalshi(series) {
   const m = JSON.parse(await get(`https://external-api.kalshi.com/trade-api/v2/markets?series_ticker=${series}&status=open&limit=200`)).markets ?? [];
   const num = (x, k) => x[k + '_dollars'] != null ? +x[k + '_dollars'] : x[k] / 100;
@@ -89,7 +77,7 @@ async function run(name, f, everyMin = 0) {
   catch (e) { out[name] = {...o, err: String(e.message).slice(0, 120)}; }
   console.log(name, out[name].err ? 'FAILED: ' + out[name].err : 'ok');
 }
-await Promise.all([run('treasury', treasury, 55), run('wire', wire), run('fed', fed), run('gdelt', gdelt, 25), run('bls', bls, 175),
+await Promise.all([run('treasury', treasury, 55), run('wire', wire), run('fed', fed), run('bls', bls, 175),
   (async () => { await run('fedOdds', () => kalshi('KXFEDDECISION')); await wait(3000); await run('nfpOdds', () => kalshi('KXPAYROLLS')); })()]);
 out.at = +now;
 writeFileSync(newPath, JSON.stringify(out));

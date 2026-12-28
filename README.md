@@ -10,7 +10,7 @@ A free live terminal for XAUUSD in one web page. Open `index.html` in a desktop 
 | Euro and dollar, weekend gold token (PAXG) | Kraken | 30 seconds |
 | Rupiah rate | xaus.com, backed up by ECB rates via Frankfurter | daily |
 | Chart, markets, calendar | TradingView widgets (free, not open source) | set by TradingView |
-| Headlines | investingLive, Federal Reserve, GDELT * | when collected |
+| Headlines | investingLive, Federal Reserve * | when collected |
 | Fed and payrolls odds | Kalshi * | when collected |
 | Real and normal yields | US Treasury * | daily |
 | Payrolls, unemployment, CPI | BLS * | monthly |

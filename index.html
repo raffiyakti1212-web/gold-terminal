@@ -116,7 +116,6 @@ const SRC={
  treasury:{n:'US Treasury',w:'Real and normal yields, daily',max:7200,feed:1},
  wire:{n:'investingLive',w:'Trading headlines',max:5400,feed:1},
  fed:{n:'Federal Reserve',w:'Press releases and speeches',max:5400,feed:1},
- gdelt:{n:'GDELT',w:'Gold headlines worldwide',max:7200,feed:1},
  fedOdds:{n:'Kalshi Fed odds',w:'Next Fed decision',max:5400,feed:1},
  nfpOdds:{n:'Kalshi payrolls odds',w:'Next jobs report',max:5400,feed:1}};
 const ok=(k,ts,note='')=>Object.assign(SRC[k],{ts,note,err:null}),bad=(k,e)=>SRC[k].err=String(e.message||e);
@@ -211,7 +210,7 @@ const FEED='https://raw.githubusercontent.com/raffiyakti1212-web/gold-terminal/d
 const HOT=/\b(gold|bullion|xau|fed|fomc|powell|cpi|pce|inflation|payrolls?|nfp|jobs|yields?|treasury|dollar|rates?|tariffs?|war|strikes?|iran|russia|china|cuba)\b/i;
 async function pull(){try{const d=await J(FEED);if(!(d.at>0))throw Error('empty');if(!feed||d.at>=feed.at)feed=d;for(const k in SRC)if(SRC[k].feed){const f=feed[k];if(f?.v)ok(k,f.at);if(f?.err)bad(k,f.err)}}catch(e){for(const k in SRC)if(SRC[k].feed)bad(k,'collector unreachable: '+(e.message||e))}
  try{news()}catch(e){bad('wire',e)}try{odds()}catch(e){bad('fedOdds',e)}bls()}
-function news(){const L=[['wire','investingLive'],['fed','Fed'],['gdelt','']].flatMap(([k,n])=>(feed?.[k]?.v||[]).map(x=>({...x,s:n||x.site,k}))).filter(x=>/^https?:/.test(x.link)&&x.t<Date.now()+36e5).sort((a,b)=>b.t-a.t).filter(x=>x.k!='fed'||Date.now()-x.t<14*864e5).slice(0,60);
+function news(){const L=[['wire','investingLive'],['fed','Fed']].flatMap(([k,n])=>(feed?.[k]?.v||[]).map(x=>({...x,s:n,k}))).filter(x=>/^https?:/.test(x.link)&&x.t<Date.now()+36e5).sort((a,b)=>b.t-a.t).filter(x=>x.k!='fed'||Date.now()-x.t<14*864e5).slice(0,60);
  if(!L.length){if(!news.tv){news.tv=1;$('topw').className='body tv';tv('topw','timeline',{feedMode:'all_symbols',displayMode:'compact'})}return}
  news.tv=0;$('topw').className='body';$('topw').innerHTML=`<p class="note" style="margin-top:0">Collected ${fage((Date.now()-(feed.wire?.at||feed.at))/1000)} ago. Too slow for trading a release.</p>`+L.map(x=>`<a class="nw${HOT.test(x.title)?' hot':''}" href="${esc(x.link)}" target="_blank" rel="noopener"><span class="d">${esc(new Intl.DateTimeFormat('en-GB',{...(Date.now()-x.t>72e6?{day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit'}).format(x.t))} ${esc(x.s)}</span> ${esc(x.title)}</a>`).join('')}
 function odds(){let h='';const o=feed?.fedOdds?.v,n=feed?.nfpOdds?.v,t=feed?.treasury?.v,live=x=>x&&Date.parse(x.close)>Date.now(),dt=x=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(Date.parse(x));
