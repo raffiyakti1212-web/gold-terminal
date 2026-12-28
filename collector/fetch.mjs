@@ -52,7 +52,7 @@ async function fed() {
 async function gdelt() {
   const u = 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('("gold price" OR "gold prices" OR bullion) sourcelang:english') + '&mode=artlist&format=json&maxrecords=40&timespan=24h&sort=datedesc';
   const seen = new Set, v = [];
-  for (const a of JSON.parse(await get(u)).articles ?? []) {
+  for (const a of JSON.parse(await get(u).catch(async e => { await wait(12000); return get(u); })).articles ?? []) {
     const title = text(a.title ?? '').slice(0, 220), k = title.toLowerCase().slice(0, 60);
     if (!/gold|bullion/i.test(title) || seen.has(k) || !/^https?:\/\//.test(a.url)) continue;
     seen.add(k);
