@@ -262,7 +262,7 @@ function openBook(v){if(v){cur=v;store.set('book',v)}book();show('BOOK')}
 /* ---------- intelligence center: headlines rated by fixed rules in collector/intel.mjs, plus a live market read ---------- */
 let flt=store.get('flt','key');
 /* average furthest move from the release price in the first hour, all 2026 releases, one minute prices (payrolls without Good Friday) */
-const HOUR={NFP:58,CPI:40,FED:60,MINUTES:18},RELEASE=/^(Payrolls|US CPI|US unemployment|Fed decision|Fed minutes)/,LN=l=>l>0?'<b class="up">Usually lifts gold</b>':l<0?'<b class="dn">Usually weighs on gold</b>':'<b class="d">Direction unclear</b>',IM=['','<b class="tag lo">LOW</b>','<b class="tag md">MEDIUM</b>','<b class="tag hi">HIGH</b>'];
+const HOUR={NFP:58,CPI:40,FED:60,MINUTES:17},RELEASE=/^(Payrolls|US CPI|US unemployment|Fed decision|Fed minutes)/,LN=l=>l>0?'<b class="up">Usually lifts gold</b>':l<0?'<b class="dn">Usually weighs on gold</b>':'<b class="d">Direction unclear</b>',IM=['','<b class="tag lo">LOW</b>','<b class="tag md">MEDIUM</b>','<b class="tag hi">HIGH</b>'];
 function drivers(){const o=[],m=S.mk||feed?.intel?.v?.mk,add=(n,v,l,w,s)=>o.push({n,v,l,w,s}),t=feed?.treasury?.v,it=(feed?.intel?.v?.items||[]).filter(x=>x.impact>1&&Date.now()-x.t<864e5);
  if(m?.EUR!=null){const d=-m.EUR;add('Dollar against the euro, 24h',sg(d)+'%',d>.15?-1:d<-.15?1:0,'A stronger dollar usually weighs on gold','the dollar')}
  if(t){const b=Math.round((t.r10-t.pr10)*100);add('10-year real yield, '+t.realDate.slice(5),nf(t.r10)+'%, '+(b>0?'+':'')+b+' bp',b>=2?-1:b<=-2?1:0,'Higher real yields usually weigh on gold','real yields')}
@@ -288,7 +288,7 @@ async function crowd(){try{const d=await J('https://api.hyperliquid.xyz/info',{m
 
 /* ---------- event countdown. 2027 dates: White House FY2027 PFEI schedule and Federal Reserve calendar ---------- */
 const EB={'Fed minutes':'MINUTES','Payrolls (NFP)':'NFP','CPI inflation':'CPI','Fed rate decision':'FED'};
-const EV=[['Fed minutes',14,0,['2026-12-30']],
+const EV=[['Fed minutes',14,0,'02-17 04-07 05-19 06-30 08-18 10-06 12-08'],
  ['Payrolls (NFP)',8,30,'01-08 02-05 03-05 04-02 05-07 06-04 07-02 08-06 09-03 10-08 11-05 12-03'],
  ['CPI inflation',8,30,'01-13 02-11 03-10 04-13 05-12 06-10 07-14 08-11 09-14 10-14 11-10 12-10'],
  ['PPI inflation',8,30,'01-14 02-12 03-12 04-14 05-13 06-11 07-15 08-10 09-10 10-15 11-12 12-15'],

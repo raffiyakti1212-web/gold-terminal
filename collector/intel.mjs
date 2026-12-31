@@ -50,7 +50,7 @@ export function classify(title, source = '') {
   if (/\b(fomc|fed(eral reserve)?)\b.*\bminutes\b|\bminutes\b.*\b(fomc|fed)\b/i.test(t))
     return out('Fed minutes', 1, tone(t), 'They describe an old meeting. In 2026 the first minute moved gold only about $5.', 'MINUTES');
   if (/\b(fomc|fed|federal reserve)\b.*\b(decision|holds?|hikes?|raises?|cuts?|leaves?|statement|dot plot|dots)\b/i.test(t) && !/\b(fed's|odds|pricing|bets?|expected to|expects?|expectations|dallas|philly|richmond|kansas|capital|bank(s|ing)?)\b/i.test(t))
-    return out('Fed decision', 3, tone(t), 'Rates drive gold most. The surprise against what was priced in matters, and the press conference can reverse it.', 'FED');
+    return out('Fed decision', 3, /as expected|in line|widely expected/i.test(t) ? 0 : tone(t), 'Rates drive gold most. The surprise against what was priced in matters, and the press conference can reverse it.', 'FED');
   if (/\b(warsh|powell|fed chair)\b/i.test(t))
     return out('Fed chair', 3, tone(t), 'The chair can shift rate bets. Hints of higher rates usually weigh on gold, softer hints lift it.', 'FED');
   if (/\bfed's\b|\bfed (governor|president|speak\w*|official)|^speech:/i.test(t))
@@ -58,7 +58,7 @@ export function classify(title, source = '') {
   if (/\b(rate (hike|cut)|fed)\b.*\b(odds|pricing|priced|bets?|probability)\b|\b(odds|pricing|bets?)\b.*\b(rate (hike|cut)|fed)\b/i.test(t))
     return out('Fed odds', 2, has(t, FADE) ? -tone(t) + 0 : tone(t), 'Rising hike odds usually lift yields and weigh on gold. Falling odds do the reverse.', 'FED');
 
-  if (!abroad) for (const [topic, impact, re, pol, book] of DATA) if (has(t, re)) {
+  if (!abroad && !/\b(oil|crude|gasoline|distillates?)\b/i.test(t)) for (const [topic, impact, re, pol, book] of DATA) if (has(t, re)) {
     const s = surprise(t);
     if (s === null) return out(topic, impact, 0, 'No forecast in the headline, so the surprise is unknown. Gold reacts to the gap from the forecast.', book);
     if (s === 0) return out(topic, impact, 0, 'In line with the forecast, so there is little new for gold.', book);
@@ -68,8 +68,10 @@ export function classify(title, source = '') {
   }
 
   if (/\b(ceasefire|cease-fire|truce|peace (deal|talks|plan)|de-?escalat\w*|withdraws? troops)\b/i.test(t) && !/\btrade\b/i.test(t))
-    return out('War and tension easing', 2, -1, 'Less fear means less safe-haven buying.');
-  if (/\b(war|wars|air ?strikes?|strikes? (on|against|in)|strikes were|missiles?|invasion|invades?|nuclear|troops|bomb\w*|military action|attack on|attacks? (iran|israel|cuba|taiwan|ukraine|russia)|escalat\w*|houthi|hezbollah)\b/i.test(t) && !/\b(price|trade|bidding) war|executes|protest|funeral|car makers|anniversary|debris|film|book\b/i.test(t)) {
+    return /\b(strikes?|attack\w*|kill\w*|deadly|violat\w*|break\w*|broken?|collaps\w*|reject\w*|fail\w*|before|ahead of)\b/i.test(t)
+      ? out('War and tension', 2, 0, 'Fighting and a truce in one headline. The effect on gold depends on whether the truce holds.')
+      : out('War and tension easing', 2, -1, 'Less fear means less safe-haven buying.');
+  if (/\b(war|wars|air ?strikes?|strikes? (on|against|in)|strikes were|strikes?(?= (kill|hit))|combat|tankers? (hit|struck|attacked)|missiles?|invasion|invades?|nuclear|troops|bomb\w*|military action|attack on|attacks? (iran|israel|cuba|taiwan|ukraine|russia)|escalat\w*|houthi|hezbollah)\b/i.test(t) && !/\b(price|trade|bidding) war|executes|protest|funeral|car makers|anniversary|debris|film|book\b/i.test(t)) {
     const big = /\b(us|u\.s\.|trump|america\w*|china|taiwan|iran|nato|nuclear|oil|hormuz)\b/i.test(t);
     return out('War and tension', big ? 3 : 2, 1, 'Fear usually brings safe-haven buying. It can flip when oil, yields and the dollar jump too, as in March 2026.');
   }
